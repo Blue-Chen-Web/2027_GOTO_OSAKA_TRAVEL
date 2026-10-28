@@ -263,7 +263,6 @@
 
       <!-- 視窗內容區 -->
       <div class="p-5 bg-[#FFF9DB] relative">
-        <!-- 孟菲斯幾何裝飾圖形 -->
         <div class="hidden md:block absolute -top-3 right-12 w-8 h-8 rounded-full bg-[#FF3385] border-3 border-black"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
@@ -375,7 +374,7 @@
   </main>
 
   <script>
-    // 每日孟菲斯配色主題與完整時間軸資料
+    // 每日孟菲斯配色主題與完整時間軸資料（已加入 D3 梅田玩具公仔備選案）
     const stagesData = [
       {
         id: 'd1',
@@ -431,8 +430,8 @@
         accentBg: '#00E676',
         date: '1/26 (二)',
         title: '扇町天滿親子日：KIDS PLAZA・天滿市場・扇町公園・天神橋筋',
-        fatigue: '★★☆☆☆',
-        badge: '室內暖氣＋最長拱廊商店街',
+        fatigue: '★★☆☆☆ (若去梅田 ★★★☆☆)',
+        badge: '室內暖氣＋玩具公仔模型採買備選',
         img: 'https://dolphinkidclub.com/wp-content/uploads/travel/osaka-kids-plaza/osaka-kids-plaza-33.jpg',
         imgCaption: 'KIDS PLAZA 大阪兒童樂園與緊鄰的扇町公園戶外巨型滑梯',
         quests: [
@@ -442,7 +441,8 @@
           { id: 'q3_4', time: '12:30 - 14:00', duration: '90 MIN', icon: '🍣', title: '天滿市場吃午餐・逛傳統市場', desc: '步行幾分鐘即達天滿市場，享用平價壽司或定食，採買新鮮日本大草莓。', cost: '在地傳統市場', highlight: true },
           { id: 'q3_5', time: '14:00 - 15:30', duration: '90 MIN', icon: '🛝', title: '扇町公園戶外巨型滑梯繼續放風', desc: '就在兒童樂園外的大公園，讓小孩在巨型溜滑梯與草坪奔跑放電。', cost: '免費公園', highlight: false },
           { id: 'q3_6', time: '15:30 - 17:30', duration: '120 MIN', icon: '🛍️', title: '天神橋筋商店街漫步（找咖啡廳休息）', desc: '有頂棚遮風的日本最長商店街，吃中村屋可樂餅，中間找間溫暖咖啡廳坐著喝咖啡休息。', cost: '平坦好推車', highlight: false },
-          { id: 'q3_7', time: '17:30 ~ Late', duration: 'FREE', icon: '🌃', title: '回程難波（體力許可可順遊梅田）', desc: '搭堺筋線返回難波飯店；若體力充沛也可順道去梅田看夜景逛百貨。', cost: '彈性安排', highlight: false }
+          { id: 'q3_7', time: '17:30 ~ 18:00', duration: '30 MIN', icon: '🏠', title: '【方案 A】搭乘地鐵直接返回難波休息', desc: '長輩與小孩若走累，直接從扇町站搭堺筋線至日本橋站，轉千日前線 1 站直達難波站回飯店。', cost: '回程大人¥240 / 8歲¥120', highlight: false },
+          { id: 'q3_8', time: '17:30 ~ 20:30', duration: '180 MIN', icon: '🤖', title: '【方案 B 備選】轉戰梅田！玩具・公仔・模型大採買巡禮', desc: '若大人小孩還有體力，從天神橋筋六丁目搭谷町線 2 站至「東梅田站」（車程 4 分，¥190）：<br>1. <b>Yodobashi 梅田 / LINKS UMEDA (5樓)</b>：整層超齊全鋼彈模型、組裝工具、樂高、多美卡小車、轉蛋機！<br>2. <b>大丸梅田店 (13樓)</b>：寶可夢中心 (Pokemon Center Osaka)、航海王草帽商店 (One Piece Store)、CAPCOM 官方周邊。<br>3. <b>阪急三番街 Kiddy Land</b>：吉伊卡哇、瑪利歐、吉卜力橡子共和國！<br>• 回程：從「梅田站」搭御堂筋線直達「難波站」（僅 4 站 8 分鐘，¥240），買完大包小包輕鬆回飯店。', cost: '地下商場暖氣直通・地鐵¥190+¥240', highlight: true }
         ]
       },
       {
@@ -476,7 +476,7 @@
         headerBg: 'bg-[#FF6B35] text-white',
         accentBg: '#FF6B35',
         date: '1/28 (四)',
-        title: '大阪城公園・小火車・御座船・通天閣・新世界・天王寺',
+        title: '大阪城公園・小火車・御座船・通天閣・新世界串炸',
         fatigue: '★★★☆☆',
         badge: '🎫 大阪周遊卡 DAY 2',
         img: 'https://asset.japan.travel/image/upload/v1675232782/osaka/Osaka_s_id26_1.jpg',
@@ -491,7 +491,7 @@
           { id: 'q5_7', time: '11:30 - 12:30', duration: '60 MIN', icon: '🍜', title: '午餐時間（大阪城 JO-TERRACE 或森之宮 Q\'s Mall）', desc: '日式木造商場寬敞好用餐；若去森之宮 Q\'s Mall 2樓還可順逛「西松屋」買童裝。', cost: '午餐＋西松屋', highlight: false },
           { id: 'q5_8', time: '12:30 - 13:00', duration: '30 MIN', icon: '🚇', title: '搭乘地鐵前往通天閣（惠美須町站）', desc: '從森之宮站搭中央線至堺筋本町站，轉乘堺筋線直達「惠美須町站」3 號出口。', cost: '大人周遊卡免費 / 8歲¥120', highlight: false },
           { id: 'q5_9', time: '13:00 - 14:30', duration: '90 MIN', icon: '🗼', title: '登「通天閣」一般室內展望台', desc: '搭高速電梯直達暖氣展望台俯瞰大阪市容、摸比利肯神，下樓順逛 Glico 固力果糖果專賣店。', cost: '大人免費 / 5-14歲¥800', highlight: true },
-          { id: 'q5_10', time: '14:30 - 17:00', duration: '150 MIN', icon: '🎯', title: '新世界商店街懷舊漫步＆天王寺動物園、阿倍野', desc: '拍巨型河豚與大章魚招牌，帶小朋友體驗傳統復古射擊打靶、撈球玩具店。', cost: '下町廟會氣氛', highlight: false },
+          { id: 'q5_10', time: '14:30 - 17:00', duration: '150 MIN', icon: '🎯', title: '新世界商店街懷舊漫步＆復古遊戲', desc: '拍巨型河豚與大章魚招牌，帶小朋友體驗傳統復古射擊打靶、撈球玩具店。', cost: '下町廟會氣氛', highlight: false },
           { id: 'q5_11', time: '17:00 - 18:30', duration: '90 MIN', icon: '🍢', title: '新世界吃串炸晚餐 ➔ 返回飯店', desc: '選有「小火車送餐軌道」的元祖串炸達摩或橫綱，吃剛起鍋炸串與熱牛筋味噌煮，隨後搭地鐵或散步回難波。', cost: '大人周遊卡免費 / 8歲¥150', highlight: true },
           { id: 'q5_12', time: '18:30 ~ Late', duration: 'BONUS', icon: '🚤', title: '道頓堀水上觀光船 (備案)', desc: '回難波若長輩小孩還有精神，去唐吉訶德旁憑周遊卡免費劃位搭船遊運河（每半小時一班）。', cost: '大人免費 / 8歲¥500 / 幼免費', highlight: false }
         ]
@@ -532,7 +532,7 @@
           { id: 'q7_2', time: '08:00 - 08:30', duration: '30 MIN', icon: '🚶', title: '散步前往「難波八阪神社」', desc: '最推薦全家直接散步（從 K6 往南走元町平路約 12~15 分鐘）；或搭四橋線 1 站至大國町站。', cost: '散步 ¥0', highlight: false },
           { id: 'q7_3', time: '08:30 - 09:10', duration: '40 MIN', icon: '🦁', title: '難波八阪神社參拜・拍巨型獅子頭舞台', desc: '08:30 沒什麼觀光客！盡情與吸走厄運的巨型獅子殿拍全家福、買特色御守。', cost: '免門票', highlight: true },
           { id: 'q7_4', time: '09:10 - 09:30', duration: '20 MIN', icon: '🚶', title: '順路走去道頓堀唐吉訶德', desc: '沿著御堂筋方向往北散步走回道頓堀商圈（約 10~12 分鐘）。', cost: '順路動線', highlight: false },
-          { id: 'q7_5', time: '09:30 - 10:00', duration: '30 MIN', icon: '🐧', title: '唐吉訶德晨間最後購買補貨', desc: '24小時營業，早上逛完全不擁擠！', cost: '最後掃貨', highlight: true },
+          { id: 'q7_5', time: '09:30 - 10:00', duration: '30 MIN', icon: '🐧', title: '唐吉訶德晨間最後購買補貨', desc: '24小時營業，早上逛完全不擁擠、結帳退稅免排隊！', cost: '最後掃貨', highlight: true },
           { id: 'q7_6', time: '10:00 - 10:30', duration: '30 MIN', icon: '🏨', title: '步行 4 分鐘回到 K6 飯店・預備等車', desc: '10:00 回到飯店把最後戰利品收進行李箱、辦理退房，10:10~10:30 大廳等候包車。', cost: '距離僅 270 公尺', highlight: false },
           { id: 'q7_7', time: '10:30 - 11:30', duration: '60 MIN', icon: '🚐', title: '搭乘預約包車前往關西 T1 機場', desc: '專車直達關西國際機場第一航廈（11:30 抵達，距離起飛整整 3 小時最從容）。', cost: '包車 ¥13,050 (每人¥1,450)', highlight: true },
           { id: 'q7_8', time: '14:30 - 16:45', duration: '195 MIN', icon: '✈️', title: '搭乘中華航空 CI 0153 起飛返抵台灣', desc: '14:30 關西 T1 起飛 ➔ 16:45 抵達桃園機場 T2，轉乘機捷與高鐵平安返家！', cost: 'MISSION COMPLETE!', highlight: true }
