@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 OSAKA TRIP.EXE｜孟菲斯 × 8-Bit 復古數位行程手冊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 8-bit 像素字體、日系點陣字體與幾何黑體 -->
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF6;
+      --memphis-pink: #FF3385;
+      --memphis-yellow: #FFDE00;
+      --memphis-cyan: #00E5FF;
+      --memphis-blue: #3B4CCA;
+      --memphis-purple: #9B5DE5;
+      --memphis-green: #00E676;
+      --memphis-orange: #FF6B35;
+      --ink-black: #111111;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--ink-black) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(17,17,17,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,17,17,0.05) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      color: var(--ink-black);
+      font-family: 'Noto Sans TC', 'DotGothic16', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-pixel { font-family: 'Press Start 2P', 'DotGothic16', monospace; }
+    .font-dot { font-family: 'DotGothic16', 'Noto Sans TC', monospace; }
+
+    .memphis-window {
+      background-color: #FFFFFF;
+      border: 4px solid var(--ink-black);
+      box-shadow: 8px 8px 0px var(--ink-black);
+      position: relative;
+    }
+
+    .memphis-card {
+      background-color: #FFFFFF;
+      border: 3px solid var(--ink-black);
+      box-shadow: 5px 5px 0px var(--ink-black);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .memphis-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--ink-black);
+    }
+
+    .win-btn {
+      width: 20px; height: 20px;
+      border: 2px solid var(--ink-black);
+      background: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Press Start 2P', monospace; font-size: 9px; line-height: 1;
+      box-shadow: 2px 2px 0px var(--ink-black);
+    }
+
+    .memphis-btn {
+      border: 3px solid var(--ink-black);
+      box-shadow: 4px 4px 0px var(--ink-black);
+      transition: all 0.1s ease;
+      font-weight: 900;
+    }
+    .memphis-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px var(--ink-black); }
+    .memphis-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0px var(--ink-black); }
+    .memphis-btn.active-tab {
+      background-color: var(--memphis-pink) !important;
+      color: #FFFFFF !important;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink-black);
+    }
+
+    .stripe-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--memphis-yellow), var(--memphis-yellow) 10px,
+        var(--ink-black) 10px, var(--ink-black) 20px
+      );
+    }
+
+    /* 強化版孟菲斯 × 8-Bit 雙軌時間軸 */
+    .memphis-timeline { position: relative; padding-left: 3.5rem; }
+    @media (min-width: 768px) { .memphis-timeline { padding-left: 4.5rem; } }
+    .memphis-timeline::before {
+      content: ''; position: absolute; top: 16px; bottom: 16px; left: 18px; width: 12px;
+      background: repeating-linear-gradient(to bottom, var(--memphis-cyan) 0px, var(--memphis-cyan) 14px, var(--memphis-yellow) 14px, var(--memphis-yellow) 28px);
+      border: 3px solid var(--ink-black); box-shadow: 3px 3px 0px var(--ink-black);
+    }
+    @media (min-width: 768px) { .memphis-timeline::before { left: 22px; } }
+
+    .memphis-node {
+      position: absolute; left: 4px; top: 16px; width: 40px; height: 40px;
+      background-color: var(--memphis-yellow); border: 3px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--ink-black);
+      z-index: 10; transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    @media (min-width: 768px) { .memphis-node { left: 8px; width: 42px; height: 42px; } }
+
+    .memphis-connector {
+      position: absolute; left: 44px; top: 33px; width: 16px; height: 6px;
+      background-color: var(--ink-black); z-index: 5;
+    }
+    @media (min-width: 768px) { .memphis-connector { left: 50px; width: 24px; } }
+
+    .item-cleared .memphis-card { background-color: #E8F8F0 !important; }
+    .item-cleared .memphis-node { background-color: var(--memphis-green) !important; transform: rotate(-6deg) scale(1.05); }
+
+    /* 美食卡片 */
+    .food-card {
+      background: #FFF;
+      border: 3px solid var(--ink-black);
+      box-shadow: 6px 6px 0px var(--ink-black);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .food-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px var(--ink-black); }
+    .food-card.eaten { background: #E8F8F0 !important; }
+
+    /* 路線動畫圓點與平滑移動 */
+    .transit-node-btn { cursor: pointer; transition: transform 0.15s ease; }
+    .transit-node-btn:hover { transform: scale(1.18); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- 頂部 Retro-Tech OS 系統工作列 -->
+  <header class="sticky top-0 z-50 bg-[#FFDE00] border-b-4 border-black shadow-[0_4px_0_#000]">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-[#FF3385] text-white font-pixel text-[10px] px-2.5 py-1.5 border-2 border-black shadow-[2px_2px_0_#000]">
+          OSAKA_2027.EXE
+        </div>
+        <div>
+          <h1 class="text-lg md:text-2xl font-black tracking-tight text-black flex items-center gap-2">
+            <span>🕹️ 2027 大阪家族大冒險</span>
+            <span class="hidden sm:inline-block bg-cyan-300 text-black text-xs px-2 py-0.5 border-2 border-black font-dot">6大3小 (8歲/6歲/4歲)</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 8-Bit 格狀進度條 -->
+      <div class="flex items-center gap-2 bg-white px-3 py-1.5 border-3 border-black shadow-[3px_3px_0_#000] w-full sm:w-auto justify-between sm:justify-end">
+        <span class="font-pixel text-[10px] text-black">CLEAR:</span>
+        <div id="pixel-progress-blocks" class="flex items-center gap-1"></div>
+        <span id="global-exp-text" class="font-pixel text-[10px] text-[#FF3385] ml-1">0%</span>
+      </div>
+    </div>
+
+    <!-- 孟菲斯撞色分頁選擇器 -->
+    <div class="bg-white border-t-3 border-black">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar" id="stage-tabs">
+          <button onclick="switchStage('all')" id="tab-all" class="memphis-btn active-tab shrink-0 px-3.5 py-1.5 text-xs bg-[#00E5FF]">★ 全部總覽</button>
+          <button onclick="switchStage('d1')" id="tab-d1" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D1 • 1/24</button>
+          <button onclick="switchStage('d2')" id="tab-d2" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D2 • 1/25</button>
+          <button onclick="switchStage('d3')" id="tab-d3" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D3 • 1/26</button>
+          <button onclick="switchStage('d4')" id="tab-d4" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D4 • 1/27</button>
+          <button onclick="switchStage('d5')" id="tab-d5" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D5 • 1/28</button>
+          <button onclick="switchStage('d6')" id="tab-d6" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D6 • 1/29</button>
+          <button onclick="switchStage('d7')" id="tab-d7" class="memphis-btn shrink-0 px-3 py-1.5 text-xs bg-white">D7 • 1/30</button>
+          <button onclick="switchStage('transit')" id="tab-transit" class="memphis-btn shrink-0 px-3.5 py-1.5 text-xs bg-[#00E5FF]">🚇 D3-D5 地鐵動畫</button>
+          <button onclick="switchStage('food')" id="tab-food" class="memphis-btn shrink-0 px-3.5 py-1.5 text-xs bg-[#FF6B35] text-white">🍢 冬日小吃圖鑑</button>
+          <button onclick="switchStage('shop')" id="tab-shop" class="memphis-btn shrink-0 px-3.5 py-1.5 text-xs bg-[#FFDE00]">💰 費用分攤</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 mt-8 space-y-12">
+
+    <!-- 孟菲斯復古電腦視窗：航班與基地資訊 -->
+    <section id="system-info-section" class="memphis-window overflow-hidden">
+      <div class="bg-[#3B4CCA] text-white px-4 py-2 border-b-4 border-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 bg-[#FFDE00] border-2 border-black"></span>
+          <span class="font-pixel text-[11px] tracking-wider">SYSTEM_INFO.SYS — 航班與連住飯店情報</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-black">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <button onclick="resetProgress()" title="重置所有打卡進度" class="win-btn bg-[#FF3385] text-white hover:bg-red-600">×</button>
+        </div>
+      </div>
+
+      <div class="p-5 bg-[#FFF9DB] relative">
+        <div class="hidden md:block absolute -top-3 right-12 w-8 h-8 rounded-full bg-[#FF3385] border-3 border-black"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white p-4 border-3 border-black shadow-[4px_4px_0_#000]">
+            <div class="inline-block bg-[#FF3385] text-white font-pixel text-[9px] px-2 py-1 border-2 border-black mb-2">DEPARTURE • 1/24 (日)</div>
+            <div class="font-black text-base">🛫 亞洲航空 AirAsia X (AK176)</div>
+            <div class="font-dot text-sm font-bold text-[#3B4CCA] mt-1">15:40 桃園 T1 ➔ 19:30 關西 T1</div>
+            <div class="text-xs text-neutral-600 mt-1 border-t-2 border-dashed border-neutral-300 pt-1">
+              高鐵 630 班次 (台南 11:13 / 嘉義 11:32)
+            </div>
+          </div>
+          <div class="bg-white p-4 border-3 border-black shadow-[4px_4px_0_#000]">
+            <div class="inline-block bg-[#00E5FF] text-black font-pixel text-[9px] px-2 py-1 border-2 border-black mb-2">RETURN • 1/30 (六)</div>
+            <div class="font-black text-base">🛬 中華航空 China Airlines (CI0153)</div>
+            <div class="font-dot text-sm font-bold text-[#3B4CCA] mt-1">14:30 關西 T1 ➔ 16:45 桃園 T2</div>
+            <div class="text-xs text-neutral-600 mt-1 border-t-2 border-dashed border-neutral-300 pt-1">
+              10:30 飯店門口預約包車直達關西 T1
+            </div>
+          </div>
+          <div class="bg-white p-4 border-3 border-black shadow-[4px_4px_0_#000]">
+            <div class="inline-block bg-[#00E676] text-black font-pixel text-[9px] px-2 py-1 border-2 border-black mb-2">BASE CAMP • 連住6晚</div>
+            <div class="font-black text-base">🏨 HOTEL K6 Osaka Namba</div>
+            <div class="font-dot text-sm font-bold text-emerald-700 mt-1">📍 大阪市中央區道頓堀 2-5-15</div>
+            <div class="text-xs text-neutral-600 mt-1 border-t-2 border-dashed border-neutral-300 pt-1">
+              難波站 24/25 號電梯出口步行 3~4 分鐘
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 border-3 border-black text-xs font-bold">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#FFDE00] px-2 py-0.5 border-2 border-black font-pixel text-[9px]">TIP</span>
+            <span>點擊時間軸卡片可蓋上「✓ DONE!」印章；點上方「地鐵動畫」或「冬日小吃圖鑑」可快速切換模組！</span>
+          </div>
+          <button onclick="resetProgress()" class="underline text-[#FF3385] font-black">🔄 重置行程打卡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 每日行程時間軸容器 -->
+    <div id="stages-container" class="space-y-14"></div>
+
+    <!-- ========================================================= -->
+    <!-- 🚇 整合模組 1：Day 3 / Day 4 / Day 5 地鐵路線互動動畫 -->
+    <!-- ========================================================= -->
+    <section id="transit-section" class="memphis-window overflow-hidden">
+      <div class="bg-[#3B4CCA] text-white px-4 py-2.5 border-b-4 border-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 bg-[#00E5FF] border-2 border-black"></span>
+          <span class="font-pixel text-[11px] tracking-wider">SUBWAY_MAP_ANIMATOR.EXE — Day 3 / 4 / 5 交通路線動態地圖</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-black">
+          <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn bg-[#FFDE00]">×</span>
+        </div>
+      </div>
+
+      <div class="p-5 md:p-6 bg-white space-y-5">
+        <!-- 切換 Day 3 / Day 4 / Day 5 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-black pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="selectTransitDay('d3')" id="tbtn-d3" class="memphis-btn active-tab px-4 py-2 text-xs bg-[#00E676]">DAY 3 • 扇町＆梅田玩具</button>
+            <button onclick="selectTransitDay('d4')" id="tbtn-d4" class="memphis-btn px-4 py-2 text-xs bg-[#9B5DE5] text-white">DAY 4 • 天保山＆環球步行街</button>
+            <button onclick="selectTransitDay('d5')" id="tbtn-d5" class="memphis-btn px-4 py-2 text-xs bg-[#FF6B35] text-white">DAY 5 • 大阪城＆通天閣</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleTransitPlay()" id="transit-play-btn" class="memphis-btn px-4 py-2 text-xs bg-[#FFDE00] text-black">▶ 自動播放</button>
+            <button onclick="resetTransitAnim()" class="memphis-btn px-3 py-2 text-xs bg-white text-black">↺ 重播</button>
+          </div>
+        </div>
+
+        <!-- 路線圖例 -->
+        <div id="transit-legend" class="flex flex-wrap gap-2 text-xs font-black"></div>
+
+        <!-- 動態路線畫布 -->
+        <div class="border-4 border-black bg-[#FFFDF6] p-3 md:p-4 shadow-[6px_6px_0_#000] overflow-x-auto">
+          <div id="transit-canvas-wrap" class="min-w-[680px]"></div>
+        </div>
+
+        <!-- 當前站點即時資訊卡 -->
+        <div id="transit-station-card" class="bg-[#FFF9DB] border-4 border-black p-4 shadow-[5px_5px_0_#000]"></div>
+
+        <!-- 底部交通工具與車資總覽表 -->
+        <div class="overflow-x-auto border-4 border-black shadow-[5px_5px_0_#000]">
+          <table class="w-full text-xs md:text-sm text-left border-collapse bg-white">
+            <thead>
+              <tr class="bg-[#FFDE00] text-black border-b-4 border-black font-black">
+                <th class="p-2.5 border-r-2 border-black">線路 / 載具</th>
+                <th class="p-2.5 border-r-2 border-black">區間</th>
+                <th class="p-2.5 text-center border-r-2 border-black">大人</th>
+                <th class="p-2.5 text-center border-r-2 border-black">8歲小童</th>
+                <th class="p-2.5">周遊卡 / 備註</th>
+              </tr>
+            </thead>
+            <tbody id="transit-table-body" class="divide-y-2 divide-black"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 🍢 整合模組 2：2027 大阪冬日美食與路邊小吃圖鑑 (19道) -->
+    <!-- ========================================================= -->
+    <section id="food-section" class="memphis-window overflow-hidden">
+      <div class="bg-[#FF6B35] text-white px-4 py-2.5 border-b-4 border-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 bg-[#FFDE00] border-2 border-black"></span>
+          <span class="font-pixel text-[11px] tracking-wider">FOOD_MAP.EXE — 大阪冬日美食與路邊小吃圖鑑 (19道實景圖)</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-black">
+          <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn bg-[#FFDE00]">×</span>
+        </div>
+      </div>
+
+      <div class="p-5 md:p-6 bg-white space-y-5">
+        <!-- 進度與篩選列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-black pb-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-black text-black">🍢 7天必吃小吃・冬季暖胃美食打卡牆</h2>
+            <p class="text-xs text-neutral-600 font-bold mt-1">點擊圖片可放大檢視，點擊按鈕可蓋上「✓ DONE!」打卡印章！</p>
+          </div>
+          <div class="flex items-center gap-2 bg-[#FFF9DB] px-3 py-1.5 border-3 border-black shadow-[3px_3px_0_#000]">
+            <span class="font-pixel text-[10px]">EATEN:</span>
+            <div id="food-progress-blocks" class="flex items-center gap-1"></div>
+            <span id="food-progress-text" class="font-pixel text-[10px] text-[#FF3385] ml-1">0/19</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="food-day-filters">
+            <button onclick="setFoodDay('all')" id="fday-all" class="memphis-btn active-tab shrink-0 px-3 py-1 text-xs bg-[#00E5FF]">★ 全部 (19)</button>
+            <button onclick="setFoodDay('D1')" id="fday-D1" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D1 道頓堀</button>
+            <button onclick="setFoodDay('D2')" id="fday-D2" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D2 京都奈良</button>
+            <button onclick="setFoodDay('D3')" id="fday-D3" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D3 天滿天神</button>
+            <button onclick="setFoodDay('D4')" id="fday-D4" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D4 天保山/難波</button>
+            <button onclick="setFoodDay('D5')" id="fday-D5" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D5 新世界</button>
+            <button onclick="setFoodDay('D6')" id="fday-D6" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D6 萬博/難波</button>
+            <button onclick="setFoodDay('D7')" id="fday-D7" class="memphis-btn shrink-0 px-3 py-1 text-xs bg-white">D7 伴手禮</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-pixel text-[9px] text-neutral-500">TAG:</span>
+            <button onclick="setFoodTag('all')" id="ftag-all" class="px-2.5 py-0.5 border-2 border-black font-black bg-[#FFDE00]">全部類型</button>
+            <button onclick="setFoodTag('street')" id="ftag-street" class="px-2.5 py-0.5 border-2 border-black font-bold bg-white">🍢 路邊小吃</button>
+            <button onclick="setFoodTag('winter')" id="ftag-winter" class="px-2.5 py-0.5 border-2 border-black font-bold bg-white">❄️ 冬季暖胃</button>
+            <button onclick="setFoodTag('must')" id="ftag-must" class="px-2.5 py-0.5 border-2 border-black font-bold bg-white">🔥 網推必吃</button>
+            <button onclick="setFoodTag('kids')" id="ftag-kids" class="px-2.5 py-0.5 border-2 border-black font-bold bg-white">👶 親子友善</button>
+            <button onclick="resetEaten()" class="ml-auto underline font-black text-[#FF3385]">🔄 重置美食打卡</button>
+          </div>
+        </div>
+
+        <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 孟菲斯 × 8-Bit 費用與家庭分攤計算機 -->
+    <section id="shop-section" class="memphis-window overflow-hidden">
+      <div class="bg-[#FF3385] text-white px-4 py-2.5 border-b-4 border-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 bg-[#FFDE00] border-2 border-black"></span>
+          <span class="font-pixel text-[11px] tracking-wider">COIN_CALCULATOR.EXE — 個人與三家庭費用精算表</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-black">
+          <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn bg-[#FFDE00]">×</span>
+        </div>
+      </div>
+
+      <div class="p-5 md:p-6 bg-white space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-black pb-5">
+          <div>
+            <div class="inline-block bg-[#FFDE00] text-black font-pixel text-[10px] px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000] mb-2">
+              EXCHANGE RATE: 0.215
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black">💰 勇者隊伍預算與家庭分攤表</h2>
+            <p class="text-xs md:text-sm text-neutral-600 font-bold mt-1">
+              6位大人使用「大阪周遊卡2日券(¥5,000)」；阪神難波線已更正為可用周遊卡（大人¥0）。
+            </p>
+          </div>
+          <div class="flex flex-col gap-2.5 bg-[#FFF9DB] p-4 border-3 border-black shadow-[4px_4px_0_#000] text-xs md:text-sm font-black">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" id="chk-charter" checked onchange="renderShop()" class="w-5 h-5 accent-[#FF3385] border-2 border-black">
+              <span>🚐 計入日本 3 趟包車 (每人 +¥9,660)</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" id="chk-opt" onchange="renderShop()" class="w-5 h-5 accent-[#3B4CCA] border-2 border-black">
+              <span>👘 計入和服＋萬博選配 (大人+¥13,300 / 小孩+¥7,200~7,700)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="guild-cards"></div>
+
+        <div class="overflow-x-auto border-4 border-black shadow-[6px_6px_0_#000]">
+          <table class="w-full text-xs md:text-sm text-left border-collapse bg-white">
+            <thead>
+              <tr class="bg-[#FFDE00] text-black border-b-4 border-black font-black">
+                <th class="p-3 border-r-2 border-black">日期 / 項目名稱</th>
+                <th class="p-3 text-right border-r-2 border-black">大人 (6位)</th>
+                <th class="p-3 text-right border-r-2 border-black">8歲小童 (1位)</th>
+                <th class="p-3 text-right border-r-2 border-black">6歲小童 (1位)</th>
+                <th class="p-3 text-right border-r-2 border-black">4歲幼童 (1位)</th>
+                <th class="p-3">計費標準與周遊券規則</th>
+              </tr>
+            </thead>
+            <tbody id="shop-table-body" class="divide-y-2 divide-black"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 美食圖片放大燈箱 Modal -->
+  <div id="img-modal" onclick="closeModal()" class="fixed inset-0 z-[100] bg-black/80 hidden items-center justify-center p-4">
+    <div class="memphis-window max-w-2xl w-full overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-[#FF3385] text-white px-3 py-2 border-b-4 border-black flex items-center justify-between">
+        <span id="modal-title" class="font-bold text-sm"></span>
+        <button onclick="closeModal()" class="win-btn bg-[#FFDE00] text-black">×</button>
+      </div>
+      <img id="modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black">
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 每日行程資料
+    // =========================================================
+    const stagesData = [
+      {
+        id: 'd1', stage: 'DAY 01', winTitle: 'STAGE_01_ARRIVAL.EXE',
+        headerBg: 'bg-[#FF3385] text-white', date: '1/24 (日)',
+        title: '台灣出發 ➔ 關西機場包車直達難波・夜遊道頓堀',
+        fatigue: '★★★★☆', badge: '專屬包車接機',
+        img: 'https://www.planmyjapan.com/wp-content/uploads/2024/02/glico-man-8.jpg',
+        imgCaption: '難波道頓堀固力果跑跑人夜景（距 K6 飯店步行僅約 5 分鐘）',
+        quests: [
+          { id: 'q1_1', time: '10:30', duration: '30 MIN', icon: '🎒', title: '台南出發・整裝待備', desc: '全體確認護照、eSIM、行動電源與禦寒裝備，預備前往台南高鐵站（距離起飛時間 5 小時）。', cost: '台灣時間', highlight: false },
+          { id: 'q1_2', time: '11:00 - 12:38', duration: '98 MIN', icon: '🚄', title: '搭乘高鐵 630 班次前往桃園', desc: '11:00 抵達台南高鐵站，11:13 準時發車（嘉義 11:32 上車）➔ 12:38 抵達桃園高鐵站。', cost: '高鐵 $1,190 / 孩童 $595', highlight: true },
+          { id: 'q1_3', time: '12:40 - 13:30', duration: '50 MIN', icon: '🚇', title: '轉乘桃園機場捷運至第一航廈', desc: '搭乘 12:47 或 13:02 機場捷運（行車時間 19 分鐘）直達桃園機場第一航廈。', cost: '機捷 $35 / 孩童 $18', highlight: false },
+          { id: 'q1_4', time: '13:50 - 15:40', duration: '110 MIN', icon: '🛂', title: 'Check-in 辦理登機手續 (AirAsia X AK176)', desc: '亞航櫃台劃位、處理嬰兒推車托運、確認日本入關手續與開啟 eSIM 卡。', cost: 'TPE T1 ➔ KIX T1', highlight: false },
+          { id: 'q1_5', time: '15:40 - 19:30', duration: '170 MIN', icon: '✈️', title: '飛機起飛 ➔ 抵達日本關西機場', desc: '飛行時間 2 小時 50 分（日本時差 +1 小時）。小孩準備平板與耳罩。', cost: '19:30 抵達日本', highlight: false },
+          { id: 'q1_6', time: '19:30 - 21:00', duration: '90 MIN', icon: '🚐', title: '出關領行李・搭乘包車前往難波 K6 飯店', desc: '出關約 30 分鐘；20:00 搭乘已預約包車直達飯店門口（車程約 60 分鐘）。', cost: '包車 ¥14,940 (每人¥1,660)', highlight: true },
+          { id: 'q1_7', time: '21:00 ~ Late', duration: 'FREE', icon: '🍜', title: '入住飯店・晚上逛道頓堀＆心齋橋', desc: '辦理入住放妥行李，散步出來道頓堀看固力果跑跑人、吃熱拉麵與章魚燒宵夜。', cost: '步行 5 分鐘', highlight: false }
+        ]
+      },
+      {
+        id: 'd2', stage: 'DAY 02', winTitle: 'STAGE_02_KYOTO_NARA.EXE',
+        headerBg: 'bg-[#3B4CCA] text-white', date: '1/25 (一)',
+        title: '京都奈良包車一日遊：清水寺和服・伏見稻荷・奈良小鹿',
+        fatigue: '★★★★☆', badge: '10人座專車包車',
+        img: 'https://asset.japanwondertravel.com/variants/7wsuma9SMnhTeUYv3mFEJMjF/fadc48cf46818f581aaa75ebd0b0a61baae78bad8b4e385cc980be80261a4312',
+        imgCaption: '京都世界遺產清水寺本堂舞台與二三年坂古街',
+        quests: [
+          { id: 'q2_1', time: '08:00 - 09:10', duration: '70 MIN', icon: '🚐', title: '預備出發前往京都清水寺', desc: '10 人座包車直接在 HOTEL K6 門口等候，全家輕鬆上車出發。', cost: '包車 ¥58,950 (每人¥6,550)', highlight: true },
+          { id: 'q2_2', time: '09:10 - 11:30', duration: '140 MIN', icon: '👘', title: '清水寺「璃光和服店」換和服裝', desc: '預約 09:30 場次！挑選和服、著裝與髮型設計（內搭大V領發熱衣與暖暖包防寒）。', cost: '選配大人¥9,900/小孩¥5,500', highlight: true },
+          { id: 'q2_3', time: '11:30 - 13:00', duration: '90 MIN', icon: '⛩️', title: '穿和服漫步清水寺、二三年坂逛街拍照', desc: '古街散步拍照，沿路買熱包子、烤糰子等小吃墊肚子。', cost: '大人¥500 / 8歲¥200', highlight: false },
+          { id: 'q2_4', time: '13:00 - 13:30', duration: '30 MIN', icon: '🔄', title: '歸還和服・換回保暖冬裝', desc: '13:00 準時回到和服店還衣服，換回輕便保暖服裝。', cost: '30 分鐘換裝', highlight: false },
+          { id: 'q2_5', time: '13:30 - 13:50', duration: '20 MIN', icon: '🚐', title: '搭乘包車前往伏見稻荷大社', desc: '約 20 分鐘車程即可抵達稻荷大社。', cost: '包車移動', highlight: false },
+          { id: 'q2_6', time: '13:50 - 14:50', duration: '60 MIN', icon: '🦊', title: '伏見稻荷大社・千本鳥居拍照與小吃', desc: '停留 60 分鐘！拍千本鳥居全家福、在參道買屋台熱食東西吃。', cost: '免門票', highlight: true },
+          { id: 'q2_7', time: '14:50 - 15:30', duration: '40 MIN', icon: '🚐', title: '搭乘包車前往奈良公園', desc: '車程約 40 分鐘，盡量於 15:30 前抵達奈良，避開日落天黑與寒風。', cost: '包車移動', highlight: false },
+          { id: 'q2_8', time: '15:30 - 17:00', duration: '90 MIN', icon: '🦌', title: '奈良公園與小鹿互動餵鹿仙貝', desc: '趁天黑前在奈良公園餵小鹿、拍合照，停留 90 分鐘。', cost: '免門票', highlight: true },
+          { id: 'q2_9', time: '17:00 - 18:00', duration: '60 MIN', icon: '🏨', title: '搭乘包車返回難波 K6 飯店', desc: '車程約 60 分鐘直接送回飯店門口。', cost: '直達飯店', highlight: false }
+        ]
+      },
+      {
+        id: 'd3', stage: 'DAY 03', winTitle: 'STAGE_03_KIDS_PLAZA.EXE',
+        headerBg: 'bg-[#00E676] text-black', date: '1/26 (二)',
+        title: '扇町天滿親子日：KIDS PLAZA・天滿市場・扇町公園・天神橋筋',
+        fatigue: '★★☆☆☆ (若去梅田 ★★★☆☆)', badge: '室內暖氣＋玩具公仔模型採買備選',
+        img: 'https://dolphinkidclub.com/wp-content/uploads/travel/osaka-kids-plaza/osaka-kids-plaza-33.jpg',
+        imgCaption: 'KIDS PLAZA 大阪兒童樂園與緊鄰的扇町公園戶外巨型滑梯',
+        quests: [
+          { id: 'q3_1', time: '08:00 - 08:50', duration: '50 MIN', icon: '🍳', title: '享用早餐', desc: '悠閒起床吃早餐，準備出發。', cost: '晨間時光', highlight: false },
+          { id: 'q3_2', time: '08:50 - 09:30', duration: '40 MIN', icon: '🚇', title: '搭乘地鐵前往扇町站', desc: '難波站(千日前線 S16➔S17 日本橋站) 轉乘 堺筋線(K17➔K12 扇町站)。', cost: '來回大人¥480 / 8歲¥240', highlight: false },
+          { id: 'q3_3', time: '09:30 - 12:30', duration: '180 MIN', icon: '🎠', title: 'KIDS PLAZA 大阪兒童樂園放電玩樂', desc: '09:30 開館，內有暖氣！科學體驗、超市角色扮演與巨型白色城堡攀爬。', cost: '大人¥1500/小童¥800/4歲¥500', highlight: true },
+          { id: 'q3_4', time: '12:30 - 14:00', duration: '90 MIN', icon: '🍣', title: '天滿市場吃午餐・逛傳統市場', desc: '享用平價壽司或定食，採買新鮮日本大草莓。', cost: '在地傳統市場', highlight: true },
+          { id: 'q3_5', time: '14:00 - 15:30', duration: '90 MIN', icon: '🛝', title: '扇町公園戶外巨型滑梯繼續放風', desc: '就在兒童樂園外的大公園，讓小孩在巨型溜滑梯與草坪奔跑放電。', cost: '免費公園', highlight: false },
+          { id: 'q3_6', time: '15:30 - 17:30', duration: '120 MIN', icon: '🛍️', title: '天神橋筋商店街漫步（找咖啡廳休息）', desc: '日本最長商店街，吃中村屋可樂餅，中間找間溫暖咖啡廳喝咖啡休息。', cost: '平坦好推車', highlight: false },
+          { id: 'q3_7', time: '17:30 ~ 18:00', duration: '30 MIN', icon: '🏠', title: '【方案 A】搭乘地鐵直接返回難波休息', desc: '從扇町站搭堺筋線至日本橋站，轉千日前線 1 站直達難波站回飯店。', cost: '回程大人¥240 / 8歲¥120', highlight: false },
+          { id: 'q3_8', time: '17:30 ~ 20:30', duration: '180 MIN', icon: '🤖', title: '【方案 B 備選】轉戰梅田！玩具・公仔・模型大採買巡禮', desc: '從天神橋筋六丁目搭谷町線 2 站至「東梅田站」（車程 4 分，¥190）：<br>1. <b>Yodobashi 梅田 / LINKS UMEDA (5樓)</b>：鋼彈模型、樂高、多美卡小車、轉蛋機！<br>2. <b>大丸梅田店 (13樓)</b>：寶可夢中心、航海王草帽商店、CAPCOM。<br>3. <b>阪急三番街 Kiddy Land</b>：吉伊卡哇、瑪利歐、吉卜力橡子共和國！<br>• 回程：從「梅田站」搭御堂筋線直達「難波站」（僅 4 站 8 分鐘，¥240）。', cost: '地鐵¥190+¥240', highlight: true }
+        ]
+      },
+      {
+        id: 'd4', stage: 'DAY 04', winTitle: 'STAGE_04_TEMPOZAN_BAY.EXE',
+        headerBg: 'bg-[#9B5DE5] text-white', date: '1/27 (三)',
+        title: '天保山海灣之旅：海遊館・樂高樂園・摩天輪・船長線・環球步行街',
+        fatigue: '★★★★☆', badge: '🎫 大阪周遊卡 DAY 1',
+        img: 'https://cdn.osaka-info.jp/page_translation/content/54a16ec0-04bf-11e8-ae89-06326e701dd4.jpeg',
+        imgCaption: '天保山大摩天輪與天保山 Marketplace 複合商場',
+        quests: [
+          { id: 'q4_1', time: '08:00 - 08:50', duration: '50 MIN', icon: '☕', title: '享用早餐・大人啟用「大阪周遊卡 2 日券」', desc: '6 位大人帶好周遊卡，8歲小孩帶兒童 ICOCA 卡。', cost: '周遊卡2日券 ¥5,000', highlight: false },
+          { id: 'q4_2', time: '09:15 - 09:50', duration: '35 MIN', icon: '🚇', title: '搭乘地鐵前往大阪港站', desc: '難波(御堂筋線) ➔ 本町轉乘(中央線) ➔ 大阪港站，1號出口步行 5 分鐘。', cost: '大人周遊卡免費 / 8歲¥150', highlight: false },
+          { id: 'q4_3', time: '10:00 - 12:15', duration: '135 MIN', icon: '🦈', title: '海遊館 (Kaiyukan) 參觀', desc: '10:00 準時開門入場！全室內恆溫，觀賞巨型鯨鯊、企鵝與海豹。', cost: '大人¥2700/8歲¥1400/幼¥700', highlight: true },
+          { id: 'q4_4', time: '12:15 - 13:30', duration: '75 MIN', icon: '🍛', title: '天保山市場 Marketplace 吃午餐', desc: '商場內美食街與浪速美食橫丁，座位多、選擇豐富。', cost: '商場午餐', highlight: false },
+          { id: 'q4_5', time: '13:30 - 16:00', duration: '150 MIN', icon: '🧱', title: '大阪樂高樂園探索中心（商場 3 樓）', desc: '大人憑周遊卡平日免費（需官網預約時段），3位小孩持預購門票進場！', cost: '大人免費 / 小孩¥2,200', highlight: true },
+          { id: 'q4_6', time: '16:00 - 16:45', duration: '45 MIN', icon: '🎡', title: '天保山大摩天輪賞夕陽', desc: '密閉防風車廂，高空欣賞大阪港灣與對岸環球影城黃昏景色。', cost: '大人免費 / 小孩¥1,000', highlight: true },
+          { id: 'q4_7', time: '16:45 - 17:15', duration: '30 MIN', icon: '⛴️', title: '搭乘「船長線 Captain Line」前往環球影城', desc: '請先確認當日船班時刻表！大人憑周遊卡免費搭船，10分鐘直達對岸。', cost: '大人免費 / 8歲¥500 / 幼¥400', highlight: true },
+          { id: 'q4_8', time: '17:30 - 19:30', duration: '120 MIN', icon: '🌎', title: '環球影城步行街 (Universal CityWalk)', desc: '逛環球周邊商店、拍美式霓虹夜景，享用晚餐。', cost: '逛街＋晚餐', highlight: false },
+          { id: 'q4_9', time: '19:30 ~ 20:10', duration: '40 MIN', icon: '🚆', title: '搭乘 JR 轉阪神難波線返回難波飯店', desc: 'JR環球城站 ➔ 西九條站轉乘阪神難波線（<b>可用周遊卡！</b>）➔ 大阪難波站。', cost: '大人¥180 / 8歲¥210', highlight: false }
+        ]
+      },
+      {
+        id: 'd5', stage: 'DAY 05', winTitle: 'STAGE_05_CASTLE_TSUTENKAKU.EXE',
+        headerBg: 'bg-[#FF6B35] text-white', date: '1/28 (四)',
+        title: '大阪城公園・小火車・御座船・通天閣・新世界串炸',
+        fatigue: '★★★☆☆', badge: '🎫 大阪周遊卡 DAY 2',
+        img: 'https://asset.japan.travel/image/upload/v1675232782/osaka/Osaka_s_id26_1.jpg',
+        imgCaption: '新世界商店街誇張巨型立體招牌與通天閣地標',
+        quests: [
+          { id: 'q5_1', time: '08:00 - 08:50', duration: '50 MIN', icon: '🍞', title: '享用早餐', desc: '大阪周遊卡第二天，今日地鐵與主要景點大人全免！', cost: '周遊卡 Day 2', highlight: false },
+          { id: 'q5_2', time: '08:50 - 09:40', duration: '50 MIN', icon: '🚇', title: '搭乘地鐵前往「森之宮站」', desc: '搭地鐵至森之宮站 3-B 出口（有電梯，直通大阪城小火車起點）。', cost: '大人周遊卡免費 / 8歲¥120', highlight: false },
+          { id: 'q5_3', time: '09:45 - 10:10', duration: '25 MIN', icon: '🚂', title: '搭乘大阪城園區復古小火車', desc: '從森之宮入口直接搭到「極樂橋」，省下 20 分鐘上坡路程！', cost: '大人¥400 / 4-12歲¥200', highlight: true },
+          { id: 'q5_4', time: '10:00 - 10:30', duration: '30 MIN', icon: '🎫', title: '極樂橋旁「御座船售票處」優先劃位', desc: '抵達極樂橋第一件事先出示大人周遊卡換取 11:00 船班。', cost: '現場劃位', highlight: true },
+          { id: 'q5_5', time: '10:30 - 11:00', duration: '30 MIN', icon: '🏯', title: '天守閣外圍廣場散步合照', desc: '趁搭船前空檔與金色大天守閣合照。', cost: '廣場漫步', highlight: false },
+          { id: 'q5_6', time: '11:00 - 11:30', duration: '30 MIN', icon: '⛵', title: '搭乘「大阪城御座船」巡遊護城河', desc: '大人憑周遊卡免費（原價¥1,500）！搭金箔船遊護城河 20 分鐘。', cost: '大人免費 / 6-15歲¥750', highlight: true },
+          { id: 'q5_7', time: '11:30 - 12:30', duration: '60 MIN', icon: '🍜', title: '午餐時間（大阪城 JO-TERRACE 或森之宮 Q\'s Mall）', desc: '日式木造商場寬敞好用餐；森之宮 Q\'s Mall 可順逛西松屋。', cost: '午餐＋西松屋', highlight: false },
+          { id: 'q5_8', time: '12:30 - 13:00', duration: '30 MIN', icon: '🚇', title: '搭乘地鐵前往通天閣（惠美須町站）', desc: '森之宮(中央線) ➔ 堺筋本町轉乘(堺筋線) ➔ 惠美須町站 3 號出口。', cost: '大人周遊卡免費 / 8歲¥120', highlight: false },
+          { id: 'q5_9', time: '13:00 - 14:30', duration: '90 MIN', icon: '🗼', title: '登「通天閣」一般室內展望台', desc: '搭高速電梯直達暖氣展望台俯瞰大阪市容、摸比利肯神。', cost: '大人免費 / 5-14歲¥800', highlight: true },
+          { id: 'q5_10', time: '14:30 - 17:00', duration: '150 MIN', icon: '🎯', title: '新世界商店街懷舊漫步＆復古遊戲', desc: '拍巨型河豚與大章魚招牌，體驗傳統復古射擊打靶、撈球遊戲。', cost: '下町廟會氣氛', highlight: false },
+          { id: 'q5_11', time: '17:00 - 18:30', duration: '90 MIN', icon: '🍢', title: '新世界吃串炸晚餐 ➔ 返回飯店', desc: '選有「小火車送餐軌道」的元祖串炸達摩或橫綱，隨後搭地鐵回難波。', cost: '大人周遊卡免費 / 8歲¥150', highlight: true },
+          { id: 'q5_12', time: '18:30 ~ Late', duration: 'BONUS', icon: '🚤', title: '道頓堀水上觀光船 (備案)', desc: '回難波若還有精神，去唐吉訶德旁憑周遊卡免費劃位搭船遊運河。', cost: '大人免費 / 8歲¥500 / 幼免費', highlight: false }
+        ]
+      },
+      {
+        id: 'd6', stage: 'DAY 06', winTitle: 'STAGE_06_EXPO70_LALAPORT.EXE',
+        headerBg: 'bg-[#00E5FF] text-black', date: '1/29 (五)',
+        title: '萬博紀念公園・太陽之塔・LaLaport EXPOCITY 大採買',
+        fatigue: '★★★☆☆', badge: '阿卡將母嬰採買＋水生美世界',
+        img: 'https://taiyounotou-expo70.jp/en/wp-content/themes/en/build/img/page/about/index/intro.jpg',
+        imgCaption: '萬博紀念公園代表地標「太陽之塔」與緊鄰的 EXPOCITY',
+        quests: [
+          { id: 'q6_1', time: '08:00 - 08:50', duration: '50 MIN', icon: '🥐', title: '享用早餐', desc: '準備大購物袋與退稅護照，出發前往萬博。', cost: '倒數第二天', highlight: false },
+          { id: 'q6_2', time: '08:50 - 10:10', duration: '80 MIN', icon: '🚝', title: '搭乘地鐵與單軌電車前往萬博紀念公園', desc: '難波站搭御堂筋線至千里中央站，轉乘大阪單軌電車至萬博紀念公園站。', cost: '單程大人¥680 / 8歲¥350', highlight: false },
+          { id: 'q6_3', time: '10:10 - 16:30', duration: '380 MIN', icon: '🌞', title: '萬博紀念公園 ＆ LaLaport EXPOCITY 全日遊', desc: '【戶外】太陽之塔、成功之樹溜滑梯；【室內】阿卡將本舖、NIFREL 水生美世界或日本最大摩天輪！', cost: '萬博門票 大人¥450/小孩免費', highlight: true },
+          { id: 'q6_4', time: '16:30 ~ 17:45', duration: '75 MIN', icon: '🚇', title: '回程：搭乘單軌電車轉御堂筋線回難波飯店', desc: '萬博紀念公園站(單軌¥250) ➔ 千里中央轉乘御堂筋線(¥430) ➔ 難波站。', cost: '回程大人¥680 / 8歲¥350', highlight: false }
+        ]
+      },
+      {
+        id: 'd7', stage: 'DAY 07', winTitle: 'STAGE_07_YASAKA_RETURN.EXE',
+        headerBg: 'bg-[#FFDE00] text-black', date: '1/30 (六)',
+        title: '難波八阪神社巨型獅子頭・唐吉訶德補貨・包車直達關西機場',
+        fatigue: '★★☆☆☆', badge: '專車送機・完美賦歸',
+        img: 'https://travel.gaijinpot.com/app/uploads/sites/6/2016/09/iStock-900771306.jpg',
+        imgCaption: '難波八阪神社高達 12 公尺的招福「巨型獅子殿」',
+        quests: [
+          { id: 'q7_1', time: '07:00 - 08:00', duration: '60 MIN', icon: '🍙', title: '今天早一點吃早餐', desc: '晨間梳洗與早餐，大件行李先放在飯店。', cost: '輕裝出發', highlight: false },
+          { id: 'q7_2', time: '08:00 - 08:30', duration: '30 MIN', icon: '🚶', title: '散步前往「難波八阪神社」', desc: '從 K6 往南走元町平路約 12~15 分鐘即可抵達。', cost: '散步 ¥0', highlight: false },
+          { id: 'q7_3', time: '08:30 - 09:10', duration: '40 MIN', icon: '🦁', title: '難波八阪神社參拜・拍巨型獅子頭舞台', desc: '08:30 人潮最少！盡情拍全家福、買特色御守。', cost: '免門票', highlight: true },
+          { id: 'q7_4', time: '09:10 - 09:30', duration: '20 MIN', icon: '🚶', title: '順路走去道頓堀唐吉訶德', desc: '往北散步走回道頓堀商圈（約 10~12 分鐘）。', cost: '順路動線', highlight: false },
+          { id: 'q7_5', time: '09:30 - 10:00', duration: '30 MIN', icon: '🐧', title: '唐吉訶德晨間最後購買補貨', desc: '24小時營業，早上逛免排隊！', cost: '最後掃貨', highlight: true },
+          { id: 'q7_6', time: '10:00 - 10:30', duration: '30 MIN', icon: '🏨', title: '步行 4 分鐘回到 K6 飯店・預備等車', desc: '10:00 收行李辦理退房，10:10~10:30 大廳等候包車。', cost: '距離僅 270 公尺', highlight: false },
+          { id: 'q7_7', time: '10:30 - 11:30', duration: '60 MIN', icon: '🚐', title: '搭乘預約包車前往關西 T1 機場', desc: '專車直達關西國際機場第一航廈。', cost: '包車 ¥13,050 (每人¥1,450)', highlight: true },
+          { id: 'q7_8', time: '14:30 - 16:45', duration: '195 MIN', icon: '✈️', title: '搭乘中華航空 CI 0153 起飛返抵台灣', desc: '14:30 關西 T1 起飛 ➔ 16:45 抵達桃園機場 T2！', cost: 'MISSION COMPLETE!', highlight: true }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. Day 3 / Day 4 / Day 5 地鐵動畫路線資料 (官方代表色)
+    // =========================================================
+    const transitData = {
+      d3: {
+        title: 'Day 3 (1/26 二) 方案 B：扇町 ➔ 梅田玩具巡禮 ➔ 難波',
+        legend: [
+          { name: '千日前線 (S)', color: '#E44D93', text: '#fff' },
+          { name: '堺筋線 (K)', color: '#814721', text: '#fff' },
+          { name: '谷町線 (T)', color: '#522886', text: '#fff' },
+          { name: '御堂筋線 (M)', color: '#E5171F', text: '#fff' }
+        ],
+        stations: [
+          { code: 'S16', name: '難波站', line: '千日前線', color: '#E44D93', x: 70, y: 110, icon: '🚇', info: '起點：從 HOTEL K6 步行出發，搭粉紅色千日前線（往南巽方向）1 站約 2 分鐘。', pass: '自費：大人¥240(含轉乘)/8歲¥120' },
+          { code: 'S17/K17', name: '日本橋站 (轉乘)', line: '千日前➔堺筋', color: '#814721', x: 185, y: 110, icon: '🔄', info: '站內轉乘：地下2樓粉紅線 ➔ 地下1樓棕色堺筋線（往天神橋筋六丁目方向）。', pass: '站內轉乘免出站' },
+          { code: 'K12', name: '扇町站', line: '堺筋線', color: '#814721', x: 310, y: 110, icon: '🎠', info: '搭乘 5 站約 9 分鐘！2-A 出口直通 KIDS PLAZA、天滿市場與扇町公園。', pass: '午餐與放電 4.5 小時' },
+          { code: 'T18', name: '天神橋筋六丁目', line: '谷町線', color: '#522886', x: 440, y: 110, icon: '🛍️', info: '逛完商店街後於此站改搭紫色谷町線（往大日/八尾南方向）2 站約 4 分鐘。', pass: '自費：大人¥190/8歲¥100' },
+          { code: 'T20/M16', name: '東梅田/梅田站', line: '谷町➔御堂筋', color: '#E5171F', x: 565, y: 110, icon: '🤖', info: '【方案B】Yodobashi 5F、大丸13F寶可夢中心、Kiddy Land 掃貨！結束後搭紅色御堂筋線。', pass: '回程：大人¥240/8歲¥120' },
+          { code: 'M20', name: '難波站 (終點)', line: '御堂筋線', color: '#E5171F', x: 685, y: 110, icon: '🏨', info: '4 站約 8 分鐘直達難波，沿 24/25 號電梯出口步行回 HOTEL K6 休息！', pass: '今日交通完美結束' }
+        ],
+        table: [
+          { line: '千日前線 + 堺筋線', route: '難波 (S16) ➔ 日本橋 ➔ 扇町 (K12)', adult: '¥240', c8: '¥120', note: '6歲與4歲未就學兒免費' },
+          { line: '谷町線', route: '天神橋筋六丁目 (T18) ➔ 東梅田 (T20)', adult: '¥190', c8: '¥100', note: '方案B：前往梅田玩具區' },
+          { line: '御堂筋線', route: '梅田 (M16) ➔ 難波 (M20)', adult: '¥240', c8: '¥120', note: '4 站直達難波飯店' },
+          { line: '當日合計', route: '方案B 全程地鐵', adult: '¥670', c8: '¥340', note: '若選方案A直接回難波：大人¥480/8歲¥240' }
+        ]
+      },
+      d4: {
+        title: 'Day 4 (1/27 三) 天保山海灣之旅（✅ 阪神難波線可用大阪周遊卡！）',
+        legend: [
+          { name: '御堂筋線 (M)', color: '#E5171F', text: '#fff' },
+          { name: '中央線 (C)', color: '#019A66', text: '#fff' },
+          { name: '船長線渡輪', color: '#00A0E9', text: '#fff' },
+          { name: 'JR 夢咲線 (❌非周遊卡)', color: '#003E8F', text: '#fff' },
+          { name: '阪神難波線 (✅可用周遊卡)', color: '#F15A22', text: '#fff' }
+        ],
+        stations: [
+          { code: 'M20', name: '難波站', line: '御堂筋線', color: '#E5171F', x: 65, y: 110, icon: '🚇', info: '啟用大阪周遊卡 Day 1！搭紅色御堂筋線至本町站。', pass: '✅ 大人周遊卡免費 / 8歲¥150' },
+          { code: 'M18/C16', name: '本町站 (轉乘)', line: '御堂筋➔中央線', color: '#019A66', x: 180, y: 110, icon: '🔄', info: '站內轉乘綠色中央線（往宇宙廣場方向）前往大阪港站。', pass: '✅ 大人周遊卡免費' },
+          { code: 'C11', name: '大阪港站', line: '中央線', color: '#019A66', x: 295, y: 110, icon: '🦈', info: '步行 5 分鐘至海遊館、天保山樂高樂園、大摩天輪。', pass: '10:00-16:45 停留遊玩' },
+          { code: 'FERRY', name: '海遊館西碼頭', line: '船長線渡輪', color: '#00A0E9', x: 415, y: 110, icon: '⛴️', info: '搭乘船長線 Captain Line 渡輪 10 分鐘直達環球影城港！', pass: '✅ 大人周遊卡免費 / 8歲¥500 / 幼¥400' },
+          { code: 'JR-P16', name: 'JR 環球城站', line: 'JR 夢咲線', color: '#003E8F', x: 530, y: 110, icon: '🚆', info: '逛完環球步行街後搭 JR 夢咲線至西九條（❌此段非周遊卡範圍）。', pass: '❌ 刷 ICOCA：大人¥180 / 8歲¥90' },
+          { code: 'JR-P14', name: '西九條站 (轉乘)', line: '阪神難波線', color: '#F15A22', x: 635, y: 110, icon: '🔄', info: '出 JR 閘門扣款後，進隔壁「阪神電車閘門」，大人改掃大阪周遊卡 QR Code！', pass: '✅ 大人周遊卡免費 (省下¥240) / 8歲¥120' },
+          { code: 'HS41', name: '大阪難波站', line: '阪神難波線', color: '#F15A22', x: 740, y: 110, icon: '🏨', info: '8 分鐘直達大阪難波，大人掃周遊卡 QR Code 出站返回 HOTEL K6！', pass: '今日額外車資僅大人¥180' }
+        ],
+        table: [
+          { line: '御堂筋線 + 中央線', route: '難波 ➔ 本町 ➔ 大阪港', adult: '¥0 (周遊卡)', c8: '¥150', note: '✅ 適用大阪周遊卡' },
+          { line: '船長線 Captain Line', route: '海遊館西碼頭 ➔ 環球影城港', adult: '¥0 (周遊卡)', c8: '¥500', note: '✅ 大人免費 / 3-6歲幼童¥400' },
+          { line: 'JR 夢咲線', route: '環球城 (JR-P16) ➔ 西九條 (JR-P14)', adult: '¥180', c8: '¥90', note: '❌ 不可用周遊卡，需刷 ICOCA' },
+          { line: '阪神難波線', route: '西九條 ➔ 大阪難波 (HS41)', adult: '¥0 (周遊卡)', c8: '¥120', note: '✅ 可用大阪周遊卡！(省¥240)' },
+          { line: '當日額外車資總計', route: '不含船票', adult: '¥180', c8: '¥360', note: '6歲與4歲地鐵與JR皆免費' }
+        ]
+      },
+      d5: {
+        title: 'Day 5 (1/28 四) 大阪城公園 ➔ 通天閣・新世界 ➔ 難波',
+        legend: [
+          { name: '中央線 (C)', color: '#019A66', text: '#fff' },
+          { name: '堺筋線 (K)', color: '#814721', text: '#fff' },
+          { name: '千日前線 (S)', color: '#E44D93', text: '#fff' },
+          { name: '園區小火車 (自費)', color: '#FF6B35', text: '#fff' }
+        ],
+        stations: [
+          { code: 'M20/C19', name: '難波➔森之宮', line: '中央線', color: '#019A66', x: 90, y: 110, icon: '🚇', info: '啟用大阪周遊卡 Day 2！搭地鐵至森之宮站 3-B 出口（有電梯）。', pass: '✅ 大人周遊卡免費 / 8歲¥120' },
+          { code: 'TRAIN', name: '大阪城小火車', line: '園區接駁', color: '#FF6B35', x: 240, y: 110, icon: '🚂', info: '森之宮搭往極樂橋，省下 20 分鐘上坡路程（接著換御座船）。', pass: '❌ 自費：大人¥400 / 兒童¥200' },
+          { code: 'C17/K15', name: '堺筋本町 (轉乘)', line: '中央➔堺筋線', color: '#814721', x: 390, y: 110, icon: '🔄', info: '從森之宮搭綠色中央線至堺筋本町站，站內轉乘棕色堺筋線。', pass: '✅ 大人周遊卡免費' },
+          { code: 'K18', name: '惠美須町站', line: '堺筋線', color: '#814721', x: 540, y: 110, icon: '🗼', info: '3 號出口直達通天閣與新世界商店街，吃元祖串炸晚餐！', pass: '✅ 大人周遊卡免費 / 8歲¥120' },
+          { code: 'K17/S16', name: '日本橋➔難波', line: '千日前線', color: '#E44D93', x: 690, y: 110, icon: '🏨', info: '搭堺筋線 1 站至日本橋，轉粉紅千日前線 1 站回難波飯店！', pass: '✅ 大人周遊卡免費 / 8歲¥150' }
+        ],
+        table: [
+          { line: 'Osaka Metro 地鐵', route: '難波 ➔ 森之宮', adult: '¥0 (周遊卡)', c8: '¥120', note: '✅ 適用大阪周遊卡' },
+          { line: '大阪城園區小火車', route: '森之宮入口 ➔ 極樂橋', adult: '¥400', c8: '¥200', note: '❌ 周遊卡不含，現場購票' },
+          { line: '中央線 + 堺筋線', route: '森之宮 ➔ 堺筋本町 ➔ 惠美須町', adult: '¥0 (周遊卡)', c8: '¥120', note: '✅ 適用大阪周遊卡' },
+          { line: '堺筋線 + 千日前線', route: '惠美須町 ➔ 日本橋 ➔ 難波', adult: '¥0 (周遊卡)', c8: '¥150', note: '✅ 適用大阪周遊卡' }
+        ]
+      }
+    };
+
+    let curTransitDay = 'd3';
+    let curStationIdx = 0;
+    let transitTimer = null;
+
+    function selectTransitDay(day) {
+      curTransitDay = day;
+      curStationIdx = 0;
+      stopTransitPlay();
+      ['d3', 'd4', 'd5'].forEach(d => {
+        const b = document.getElementById('tbtn-' + d);
+        b.classList.toggle('active-tab', d === day);
+      });
+      renderTransit();
+    }
+
+    function renderTransit() {
+      const data = transitData[curTransitDay];
+      document.getElementById('transit-legend').innerHTML = data.legend.map(l =>
+        `<span style="background:${l.color}; color:${l.text}" class="px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000]">${l.name}</span>`
+      ).join('');
+
+      const st = data.stations;
+      const svgW = Math.max(760, st[st.length - 1].x + 80);
+      let linesSvg = '';
+      for (let i = 0; i < st.length - 1; i++) {
+        linesSvg += `<line x1="${st[i].x}" y1="${st[i].y}" x2="${st[i+1].x}" y2="${st[i+1].y}" stroke="#111" stroke-width="18" stroke-linecap="round"/>`;
+        linesSvg += `<line x1="${st[i].x}" y1="${st[i].y}" x2="${st[i+1].x}" y2="${st[i+1].y}" stroke="${st[i].color}" stroke-width="10" stroke-linecap="round"/>`;
+      }
+
+      const nodesSvg = st.map((s, idx) => {
+        const active = idx === curStationIdx;
+        return `
+          <g class="transit-node-btn" onclick="jumpStation(${idx})">
+            <circle cx="${s.x}" cy="${s.y}" r="${active ? 22 : 16}" fill="${active ? '#FFDE00' : '#FFF'}" stroke="#111" stroke-width="4"/>
+            <text x="${s.x}" y="${s.y + 5}" text-anchor="middle" font-size="${active ? 16 : 12}">${s.icon}</text>
+            <text x="${s.x}" y="${s.y - 30}" text-anchor="middle" font-family="'Press Start 2P', monospace" font-size="9" fill="#111">${s.code}</text>
+            <text x="${s.x}" y="${s.y + 42}" text-anchor="middle" font-weight="900" font-size="12" fill="#111">${s.name}</text>
+          </g>
+        `;
+      }).join('');
+
+      const activeSt = st[curStationIdx];
+      document.getElementById('transit-canvas-wrap').innerHTML = `
+        <svg viewBox="0 0 ${svgW} 190" class="w-full h-auto">
+          <rect x="0" y="0" width="${svgW}" height="190" fill="#FFFDF6"/>
+          ${linesSvg}
+          ${nodesSvg}
+        </svg>
+      `;
+
+      document.getElementById('transit-station-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span style="background:${activeSt.color}" class="text-white font-pixel text-[10px] px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000]">${activeSt.code}</span>
+            <h3 class="text-lg font-black">${activeSt.icon} ${activeSt.name} <span class="text-xs font-bold text-neutral-600">(${activeSt.line})</span></h3>
+          </div>
+          <span class="bg-white border-2 border-black px-2.5 py-1 text-xs font-black">${activeSt.pass}</span>
+        </div>
+        <p class="text-sm font-medium text-neutral-800">${activeSt.info}</p>
+      `;
+
+      document.getElementById('transit-table-body').innerHTML = data.table.map(r => `
+        <tr class="hover:bg-[#FFF9DB]">
+          <td class="p-2.5 font-black border-r-2 border-black">${r.line}</td>
+          <td class="p-2.5 font-bold border-r-2 border-black">${r.route}</td>
+          <td class="p-2.5 text-center font-black border-r-2 border-black">${r.adult}</td>
+          <td class="p-2.5 text-center font-bold border-r-2 border-black">${r.c8}</td>
+          <td class="p-2.5 text-xs font-medium">${r.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function jumpStation(idx) {
+      curStationIdx = idx;
+      renderTransit();
+    }
+    function toggleTransitPlay() {
+      if (transitTimer) { stopTransitPlay(); return; }
+      document.getElementById('transit-play-btn').innerText = '⏸ 暫停';
+      transitTimer = setInterval(() => {
+        const len = transitData[curTransitDay].stations.length;
+        curStationIdx = (curStationIdx + 1) % len;
+        renderTransit();
+      }, 1400);
+    }
+    function stopTransitPlay() {
+      if (transitTimer) { clearInterval(transitTimer); transitTimer = null; }
+      const btn = document.getElementById('transit-play-btn');
+      if (btn) btn.innerText = '▶ 自動播放';
+    }
+    function resetTransitAnim() {
+      stopTransitPlay();
+      curStationIdx = 0;
+      renderTransit();
+    }
+
+    // =========================================================
+    // 3. 19 道冬日美食與路邊小吃圖鑑資料
+    // =========================================================
+    const foods = [
+      { id: 'f1', day: 'D1', area: '道頓堀', name: '現烤大章魚燒（大たこ / わなか）', price: '約 ¥500～¥700', tags: ['street', 'winter', 'must', 'kids'], img: 'https://www.mxchronicles.blog/wp-content/uploads/2019/12/DSC09983-1440x960.jpg', desc: '1 月底大阪晚上超冷，剛出爐外微酥內爆漿的熱章魚燒是暖手第一首選，記得提醒小朋友先吹涼再咬！' },
+      { id: 'f2', day: 'D1', area: '道頓堀', name: '金龍拉麵（24H 巨龍看板）', price: '約 ¥800～¥1,000', tags: ['winter', 'must'], img: 'https://media.timeout.com/images/106360030/image.jpg', desc: '21:00 抵達難波放完行李就能吃！經典大骨湯頭，可免費加泡菜、蒜泥、韭菜，暖胃超快速。' },
+      { id: 'f3', day: 'D1', area: '道頓堀', name: '一蘭拉麵（道頓堀屋台館）', price: '約 ¥980～¥1,200', tags: ['winter', 'must', 'kids'], img: 'https://insideosaka.com/wp-content/uploads/2019/01/Minami_PTE_IchiranDotonbori2-L.jpg', desc: '可客製「不辣、麵軟」，非常適合第一次吃日本拉麵的小朋友，湯頭濃郁溫暖。' },
+      { id: 'f4', day: 'D1', area: '道頓堀', name: '蟹道樂 炭烤帝王蟹腳（路邊攤）', price: '約 ¥900～¥1,200 / 份', tags: ['street', 'winter', 'must'], img: 'https://ak-d.tripcdn.com/images/1mi2b224x98p5xepv4134.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E', desc: '免進餐廳排隊！本店門口就能直接買現烤蟹腳與蟹肉包子邊走邊吃，香氣超誘人。' },
+      { id: 'f5', day: 'D1', area: '道頓堀', name: '現烤熱菠蘿麵包冰淇淋', price: '約 ¥450～¥600', tags: ['street', 'kids'], img: 'https://danielfooddiary.com/wp-content/uploads/2020/01/melonpan1.jpg', desc: '外層是剛出爐熱騰騰的酥脆菠蘿皮，中間夾冰涼香草或抹茶冰淇淋，冷熱交替超邪惡！' },
+      { id: 'f6', day: 'D2', area: '京都・清水寺', name: '炭烤宇治抹茶＆三色糰子', price: '約 ¥300～¥500 / 串', tags: ['street', 'winter', 'must', 'kids'], img: 'https://www.okamoto-kimono.com/wp/wp-content/uploads/2023/09/IMG_3276-1.jpg', desc: '穿和服漫步二三年坂必拍小物！現烤微焦的熱糰子配抹茶香氣，大人小孩都愛。' },
+      { id: 'f7', day: 'D2', area: '京都・清水寺', name: '御手洗甜醬油烤糰子', price: '約 ¥200～¥400 / 串', tags: ['street', 'winter', 'kids'], img: 'https://cdn.media.amplience.net/i/japancentre/Recipe-1671-Mitarashi-Dango-Rice-Dumplings/Mitarashi-dango-rice-dumplings?$poi$&w=700&h=410&sm=c&fmt=auto', desc: 'Q 彈軟糯的烤糯米丸子淋上鹹甜溫熱的醬油勾芡，逛冷冷的京都坡道最療癒。' },
+      { id: 'f8', day: 'D2', area: '京都・伏見稻荷', name: '狐狸豆皮烏龍麵（きつねうどん）', price: '約 ¥650～¥850', tags: ['winter', 'must', 'kids'], img: 'https://s3-eu-west-1.amazonaws.com/tiqets-cdn/wordpress/blog/wp-content/uploads/2019/06/shutterstock_1102620785.jpg', desc: '伏見稻荷參道老店名物！吸飽甜美高湯的大片油炸豆皮＋滑順烏龍麵，小孩最容易吃光光。' },
+      { id: 'f9', day: 'D2', area: '奈良公園周邊', name: '中谷堂 高速搗艾草紅豆麻糬', price: '約 ¥180～¥200 / 顆', tags: ['street', 'winter', 'must', 'kids'], img: 'https://www.theintrovertraveler.com/wp-content/uploads/2026/04/1_aecd11_fb2c0aa4302b4a8ba00240c4b542adfbmv2.jpg', desc: '奈良超人氣名店！剛搗好溫熱軟 Q 的艾草皮包著微甜紅豆餡與黃豆粉，一拿到手要馬上吃。' },
+      { id: 'f10', day: 'D3', area: '天神橋筋商店街', name: '中村屋 超排隊現炸可樂餅', price: '約 ¥90～¥120 / 個', tags: ['street', 'winter', 'must', 'kids'], img: 'https://miro.medium.com/v2/resize:fit:1200/0*OxUg7GzR7sKdDN21.jpg', desc: '天神橋筋靈魂小吃！外皮金黃酥脆、內餡馬鈴薯鬆軟帶甜味，銅板價就能吃得超滿足。' },
+      { id: 'f11', day: 'D3', area: '天滿市場/商店街', name: '冬季限定 草莓大福（いちご大福）', price: '約 ¥250～¥450 / 顆', tags: ['street', 'winter', 'must', 'kids'], img: 'https://www.justonecookbook.com/wp-content/uploads/2021/02/Strawberry-Mochi-Ichigo-Daifuku-3671-I.jpg', desc: '除了整盒新鮮草莓外，日本冬天的草莓大福多汁清甜、搭配紅豆或白豆沙超絕配！' },
+      { id: 'f12', day: 'D3', area: '商店街/地鐵周邊', name: '薄皮現烤鯛魚燒（紅豆／卡士達）', price: '約 ¥180～¥250 / 隻', tags: ['street', 'winter', 'kids'], img: 'https://cdn.justonecookbook.com/spai/q_glossy+ret_img+to_auto/www.justonecookbook.com/wp-content/uploads/2023/12/Crispy-Taiyaki-4931-II.jpg', desc: '冬天散步必買暖手點心！小朋友選奶油卡士達口味、大人選經典紅豆餡，從頭到尾都有料。' },
+      { id: 'f13', day: 'D4', area: '道頓堀/天保山', name: '美津の 大阪燒（米其林推薦）', price: '約 ¥1,500～¥1,900', tags: ['winter', 'must', 'kids'], img: 'https://insideosaka.com/wp-content/uploads/2019/04/Minami_PTE_Mizuno1-L.jpg', desc: '大阪代表性鐵板美食，招牌山藥燒口感綿密、海鮮給得大方，坐在鐵板前看師傅現煎超溫暖。' },
+      { id: 'f14', day: 'D4', area: '超商/街邊', name: '日本冬季 關東煮（おでん）', price: '約 ¥120～¥220 / 樣', tags: ['street', 'winter', 'kids'], img: 'https://traveljapan-together.com/wp-content/uploads/2026/11/%E6%B9%AF%E6%B0%97%E7%AB%8B%E3%81%A4%E5%B1%8B%E5%8F%B0%E3%81%8A%E3%81%A7%E3%82%93%E3%81%AE%E8%81%B7%E4%BA%BA%E6%8A%80.png', desc: '看完夕陽或吹完海風走進超商／屋台來碗吸滿高湯的白蘿蔔、玉子、牛筋與竹輪，瞬間回溫！' },
+      { id: 'f15', day: 'D5', area: '新世界・通天閣', name: '新世界元祖串炸（達摩 / 橫綱）', price: '約 ¥120～¥250 / 串', tags: ['winter', 'must', 'kids'], img: 'https://traveljapan-together.com/wp-content/uploads/2026/12/%E5%BD%A9%E3%82%8A%E8%B1%8A%E3%81%8B%E3%81%AA%E4%B8%B2%E3%82%AB%E3%83%84%E7%9B%9B%E3%82%8A%E5%90%88%E3%82%8F%E3%81%9B-1024x691.png', desc: '外酥內嫩的牛肉、蝦子、起司與鵪鶉蛋炸串，選有小火車送餐軌道的分店讓小朋友邊看邊吃。' },
+      { id: 'f16', day: 'D5', area: '超商/商店街', name: '冬日石頭烤地瓜（焼き芋）', price: '約 ¥200～¥350 / 條', tags: ['street', 'winter', 'kids'], img: 'https://cdn.justonecookbook.com/spai/q_glossy+ret_img+to_auto/www.justonecookbook.com/wp-content/uploads/2021/11/Baked-Japanese-Sweet-Potatoes-4369-II.jpg', desc: '日本 1 月超級甜！紅遙、絲綢甜地瓜烤到像蜜糖布丁一樣綿密燙口，走在路上邊剝邊吃超幸福。' },
+      { id: 'f17', day: 'D6', area: '超商/萬博商場', name: '熱騰騰 鮮肉包（肉まん）', price: '約 ¥160～¥220 / 顆', tags: ['street', 'winter', 'kids'], img: 'https://thejapanesekitchen.com/wp-content/uploads/2020/12/nikuman-featured.jpg', desc: '逛戶外太陽之塔吹風時的救命神器！鬆軟麵皮包著多汁肉餡，拿在手上當暖暖包兼點心。' },
+      { id: 'f18', day: 'D7', area: '難波站周邊', name: '551 蓬萊豬肉包（難波本店）', price: '約 ¥460 / 2 顆', tags: ['street', 'winter', 'must', 'kids'], img: 'https://hoshinoresorts.com/en/guide/wp-content/uploads/2025/05/551HORAI_11.jpg', desc: '大阪人驕傲的靈魂美食！麵皮厚實帶微甜、洋蔥豬肉餡超飽滿，搭車或去機場前必買。' },
+      { id: 'f19', day: 'D7', area: '難波本店', name: '老爺爺現烤起司蛋糕（Rikuro）', price: '約 ¥965 / 整顆', tags: ['must', 'kids'], img: 'https://hoshinoresorts.com/jp/guide/wp-content/uploads/2025/05/DSC9063.jpg', desc: '剛出爐ㄉㄨㄞ ㄉㄨㄞ搖晃的蓬鬆輕乳酪蛋糕，底部有香甜葡萄乾，建議回國前或當飯店早餐吃！' }
+    ];
+
+    const tagMeta = {
+      street: { label: '🍢 路邊小吃', cls: 'bg-[#FFDE00] text-black' },
+      winter: { label: '❄️ 冬季暖胃', cls: 'bg-[#00E5FF] text-black' },
+      must:   { label: '🔥 網推必吃', cls: 'bg-[#FF3385] text-white' },
+      kids:   { label: '👶 親子友善', cls: 'bg-[#00E676] text-black' }
+    };
+
+    let foodDayFilter = 'all';
+    let foodTagFilter = 'all';
+    let eaten = JSON.parse(localStorage.getItem('osaka2027_foods_eaten') || '{}');
+
+    function setFoodDay(d) {
+      foodDayFilter = d;
+      document.querySelectorAll('#food-day-filters button').forEach(b => b.classList.remove('active-tab'));
+      document.getElementById('fday-' + d).classList.add('active-tab');
+      renderFoods();
+    }
+    function setFoodTag(t) {
+      foodTagFilter = t;
+      document.querySelectorAll('[id^="ftag-"]').forEach(b => b.className = 'px-2.5 py-0.5 border-2 border-black font-bold bg-white');
+      document.getElementById('ftag-' + t).className = 'px-2.5 py-0.5 border-2 border-black font-black bg-[#FFDE00]';
+      renderFoods();
+    }
+    function toggleEaten(id) {
+      if (eaten[id]) delete eaten[id]; else eaten[id] = true;
+      localStorage.setItem('osaka2027_foods_eaten', JSON.stringify(eaten));
+      renderFoods();
+    }
+    function resetEaten() {
+      if (confirm('要清除所有美食打卡紀錄嗎？')) {
+        eaten = {}; localStorage.removeItem('osaka2027_foods_eaten'); renderFoods();
+      }
+    }
+    function openModal(title, src) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-img').src = src;
+      const m = document.getElementById('img-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeModal() {
+      const m = document.getElementById('img-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function renderFoods() {
+      const done = Object.keys(eaten).length;
+      const filled = Math.round((done / foods.length) * 10);
+      let pb = '';
+      for (let i = 0; i < 10; i++) pb += `<span class="inline-block w-2.5 h-3.5 border-2 border-black ${i < filled ? 'bg-[#00E676]' : 'bg-neutral-200'}"></span>`;
+      document.getElementById('food-progress-blocks').innerHTML = pb;
+      document.getElementById('food-progress-text').innerText = `${done}/${foods.length}`;
+
+      const filtered = foods.filter(f => (foodDayFilter === 'all' || f.day === foodDayFilter) && (foodTagFilter === 'all' || f.tags.includes(foodTagFilter)));
+      const grid = document.getElementById('food-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full memphis-window p-8 text-center font-black">這個篩選條件目前沒有小吃，試試切換回「全部」吧！</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(f => {
+        const isDone = !!eaten[f.id];
+        return `
+          <article class="food-card flex flex-col overflow-hidden ${isDone ? 'eaten' : ''}">
+            <div class="bg-[#3B4CCA] text-white px-3 py-1.5 border-b-3 border-black flex items-center justify-between text-xs">
+              <span class="font-pixel text-[9px]">${f.day} • ${f.area}</span>
+              <span class="bg-[#FFDE00] text-black font-black px-1.5 py-0.5 border border-black text-[10px]">${f.price}</span>
+            </div>
+            <div class="relative h-48 bg-black border-b-3 border-black cursor-pointer overflow-hidden" onclick="openModal('${f.name}', '${f.img}')">
+              <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover hover:scale-105 transition duration-200">
+              ${isDone ? '<div class="absolute top-2 right-2 bg-[#00E676] text-black font-pixel text-[10px] px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000]">✓ DONE!</div>' : ''}
+              <span class="absolute bottom-2 right-2 bg-white/90 text-black text-[10px] font-bold px-2 py-0.5 border-2 border-black">🔍 放大看圖</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                ${f.tags.map(t => `<span class="${tagMeta[t].cls} text-[10px] font-black px-2 py-0.5 border-2 border-black">${tagMeta[t].label}</span>`).join('')}
+              </div>
+              <h3 class="text-base font-black text-black ${isDone ? 'line-through opacity-75' : ''}">${f.name}</h3>
+              <p class="text-xs text-neutral-700 font-medium mt-1.5 leading-relaxed flex-1">${f.desc}</p>
+              <button onclick="toggleEaten('${f.id}')" class="memphis-btn w-full mt-4 py-2 text-xs ${isDone ? 'bg-[#00E676] text-black' : 'bg-[#FFDE00] text-black'}">
+                ${isDone ? '✓ 已吃打卡（點擊取消）' : '☆ 標記為已吃打卡'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 4. 費用計算機資料 (已更正 1/27 阪神難波線可用周遊卡)
+    // =========================================================
+    const shopItems = [
+      { cat: '台灣交通', name: '高鐵（台南↔桃園 來回）', a: 2380, c8: 1190, c6: 1190, c4: 0, curr: 'NT$', type: 'tw', note: '對號座單程$1,190 / 孩童半價$595 / 4歲不佔位免費' },
+      { cat: '台灣交通', name: '桃園機場捷運（來回）', a: 70, c8: 36, c6: 36, c4: 0, curr: 'NT$', type: 'tw', note: '單程$35 / 6-11歲半價$18 / 未滿6歲免費' },
+      { cat: '1/24 (日)', name: '🚐 關西機場 ➔ 難波飯店接機包車', a: 1660, c8: 1660, c6: 1660, c4: 1660, curr: '¥', type: 'charter', note: '全車 ¥14,940 除以 9 人均攤' },
+      { cat: '1/25 (一)', name: '🚐 京都、奈良 10人座一日包車', a: 6550, c8: 6550, c6: 6550, c4: 6550, curr: '¥', type: 'charter', note: '全車 ¥58,950 除以 9 人均攤' },
+      { cat: '1/25 (一)', name: '清水寺 門票', a: 500, c8: 200, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '大人¥500 / 中小學生¥200 / 學齡前免費' },
+      { cat: '1/26 (二)', name: '地鐵：難波 ↔ 扇町（來回）', a: 480, c8: 240, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '6歲於日本屬未就學兒，地鐵免費' },
+      { cat: '1/26 (二)', name: 'KIDS PLAZA 大阪兒童樂園', a: 1500, c8: 800, c6: 800, c4: 500, curr: '¥', type: 'jp', note: '大人¥1,500 / 6-15歲¥800 / 3-5歲¥500' },
+      { cat: '1/27～28', name: '🎫 大阪周遊卡（連續 2 日券）', a: 5000, c8: 0, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '僅大人購買！包辦兩天地鐵與5大免費設施' },
+      { cat: '1/27 (三)', name: '地鐵：難波 ➔ 大阪港（單程）', a: 0, c8: 150, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '大人周遊卡免費；8歲小學生 ¥150' },
+      { cat: '1/27 (三)', name: '海遊館 門票', a: 2700, c8: 1400, c6: 700, c4: 700, curr: '¥', type: 'jp', note: '周遊卡不含。大人¥2,700/7-15歲¥1,400/3-6歲¥700' },
+      { cat: '1/27 (三)', name: '大阪樂高樂園 門票', a: 0, c8: 2200, c6: 2200, c4: 2200, curr: '¥', type: 'jp', note: '大人周遊卡平日免費(官網預約)；兒童預購¥2,200' },
+      { cat: '1/27 (三)', name: '天保山大摩天輪', a: 0, c8: 1000, c6: 1000, c4: 1000, curr: '¥', type: 'jp', note: '大人周遊卡免費；滿 3 歲以上 ¥1,000' },
+      { cat: '1/27 (三)', name: '船長線 Captain Line（單程船票）', a: 0, c8: 500, c6: 400, c4: 400, curr: '¥', type: 'jp', note: '大人周遊卡免費；小學生¥500 / 幼兒¥400' },
+      { cat: '1/27 (三)', name: '回程電車：JR環球城➔西九條➔難波', a: 180, c8: 210, c6: 0, c4: 0, curr: '¥', type: 'jp', note: 'JR ¥180(刷ICOCA) + 阪神¥240(✅大人用周遊卡¥0)' },
+      { cat: '1/28 (四)', name: '全日大阪地鐵（3 趟移動）', a: 0, c8: 390, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '大人周遊卡免費；8歲小童 ¥120+¥120+¥150' },
+      { cat: '1/28 (四)', name: '大阪城園區小火車（單程）', a: 400, c8: 200, c6: 200, c4: 200, curr: '¥', type: 'jp', note: '周遊卡不含。大人¥400 / 4-12歲¥200' },
+      { cat: '1/28 (四)', name: '大阪城御座船 船票', a: 0, c8: 750, c6: 750, c4: 0, curr: '¥', type: 'jp', note: '大人周遊卡免費；6-15歲¥750 / 未滿6歲免費' },
+      { cat: '1/28 (四)', name: '通天閣 一般展望台門票', a: 0, c8: 800, c6: 800, c4: 0, curr: '¥', type: 'jp', note: '大人周遊卡免費；5-14歲¥800 / 4歲以下免費' },
+      { cat: '1/28 (四)', name: '道頓堀水上觀光船 船票', a: 0, c8: 500, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '大人周遊卡免費；小學生¥500 / 學齡前免費' },
+      { cat: '1/29 (五)', name: '交通：難波 ↔ 萬博公園（來回）', a: 1360, c8: 700, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '地鐵北急¥430 + 單軌¥250 (來回×2)' },
+      { cat: '1/29 (五)', name: '萬博紀念公園 門票', a: 450, c8: 0, c6: 0, c4: 0, curr: '¥', type: 'jp', note: '大人¥450 / 國中生以下免費' },
+      { cat: '1/30 (六)', name: '🚐 飯店 ➔ 關西機場送機包車', a: 1450, c8: 1450, c6: 1450, c4: 1450, curr: '¥', type: 'charter', note: '全車 ¥13,050 除以 9 人均攤' },
+      { cat: '選配體驗', name: '👘 1/25 京都璃光和服租借', a: 9900, c8: 5500, c6: 5500, c4: 5500, curr: '¥', type: 'opt', note: '試算表設定：大人¥9,900 / 兒童¥5,500' },
+      { cat: '選配體驗', name: '🐯 1/29 NIFREL 水生美世界', a: 2400, c8: 1200, c6: 700, c4: 700, curr: '¥', type: 'opt', note: '大人¥2,400 / 小學生¥1,200 / 幼兒¥700' },
+      { cat: '選配體驗', name: '🎡 1/29 OSAKA WHEEL 摩天輪', a: 1000, c8: 1000, c6: 1000, c4: 1000, curr: '¥', type: 'opt', note: '4 歲以上每人 ¥1,000' }
+    ];
+
+    let clearedQuests = JSON.parse(localStorage.getItem('osaka2027_memphis_cleared') || '{}');
+    let currentFilter = 'all';
+
+    function toggleQuest(questId) {
+      if (clearedQuests[questId]) delete clearedQuests[questId];
+      else clearedQuests[questId] = true;
+      localStorage.setItem('osaka2027_memphis_cleared', JSON.stringify(clearedQuests));
+      renderStages(currentFilter === 'transit' || currentFilter === 'food' || currentFilter === 'shop' ? 'all' : currentFilter);
+      updateProgressBlocks();
+    }
+
+    function resetProgress() {
+      if (confirm('要清除所有行程的「✓ DONE!」打卡印章紀錄嗎？')) {
+        clearedQuests = {}; localStorage.removeItem('osaka2027_memphis_cleared');
+        renderStages('all'); updateProgressBlocks();
+      }
+    }
+
+    function updateProgressBlocks() {
+      const totalQuests = stagesData.reduce((acc, s) => acc + s.quests.length, 0);
+      const doneCount = Object.keys(clearedQuests).length;
+      const pct = Math.round((doneCount / totalQuests) * 100);
+      const filledBlocks = Math.round((pct / 100) * 10);
+      let html = '';
+      for (let i = 0; i < 10; i++) html += `<span class="inline-block w-3 h-4 border-2 border-black ${i < filledBlocks ? 'bg-[#00E676]' : 'bg-neutral-200'}"></span>`;
+      document.getElementById('pixel-progress-blocks').innerHTML = html;
+      document.getElementById('global-exp-text').innerText = `${pct}%`;
+    }
+
+    function renderStages(filterId = 'all') {
+      currentFilter = filterId;
+      const container = document.getElementById('stages-container');
+      const list = filterId === 'all' ? stagesData : stagesData.filter(s => s.id === filterId);
+      container.innerHTML = list.map(st => {
+        const stageDone = st.quests.filter(q => clearedQuests[q.id]).length;
+        return `
+          <article class="memphis-window overflow-hidden">
+            <div class="${st.headerBg} px-4 py-2.5 border-b-4 border-black flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-3.5 h-3.5 bg-white border-2 border-black"></span>
+                <span class="font-pixel text-[10px] md:text-xs tracking-wider">${st.winTitle}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-white text-black font-pixel text-[9px] px-2 py-1 border-2 border-black shadow-[2px_2px_0_#000]">DONE: ${stageDone}/${st.quests.length}</span>
+                <span class="win-btn text-black">_</span><span class="win-btn text-black">□</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 border-b-4 border-black bg-[#FFF9DB]">
+              <div class="lg:col-span-5 relative h-56 lg:h-auto border-b-4 lg:border-b-0 lg:border-r-4 border-black overflow-hidden bg-black">
+                <img src="${st.img}" alt="${st.title}" class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-3 right-3 bg-white/95 border-3 border-black p-2 shadow-[4px_4px_0_#000] text-xs font-bold">📷 ${st.imgCaption}</div>
+              </div>
+              <div class="lg:col-span-7 p-5 md:p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="bg-black text-[#FFDE00] font-pixel text-xs px-3 py-1.5 border-2 border-black shadow-[3px_3px_0_#FF3385]">${st.stage} • ${st.date}</span>
+                    <span class="bg-[#00E5FF] text-black font-black text-xs px-3 py-1.5 border-2 border-black shadow-[3px_3px_0_#000]">${st.badge}</span>
+                  </div>
+                  <h2 class="text-2xl md:text-3xl font-black leading-snug text-black mt-2">${st.title}</h2>
+                </div>
+                <div class="mt-5 pt-4 border-t-3 border-dashed border-black flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 border-3 border-black shadow-[3px_3px_0_#000]">
+                    <span class="font-pixel text-[10px]">FATIGUE LEVEL:</span>
+                    <span class="text-[#FF3385] font-black text-sm tracking-widest">${st.fatigue}</span>
+                  </div>
+                  <span class="font-pixel text-[10px] text-neutral-600">▼ SCROLL TIMELINE</span>
+                </div>
+              </div>
+            </div>
+            <div class="h-3 stripe-bar border-b-4 border-black"></div>
+            <div class="p-4 sm:p-6 md:p-8 bg-white">
+              <div class="memphis-timeline space-y-6">
+                ${st.quests.map((q, idx) => {
+                  const isCleared = !!clearedQuests[q.id];
+                  const nodeBg = ['bg-[#FFDE00]', 'bg-[#00E5FF]', 'bg-[#FF3385] text-white', 'bg-[#00E676]'][idx % 4];
+                  return `
+                    <div onclick="toggleQuest('${q.id}')" class="relative cursor-pointer group ${isCleared ? 'item-cleared' : ''}">
+                      <div class="memphis-node ${nodeBg}">${isCleared ? '✓' : (idx + 1)}</div>
+                      <div class="memphis-connector"></div>
+                      <div class="memphis-card p-4 md:p-5 ${q.highlight && !isCleared ? 'bg-[#FFFDF0]' : 'bg-white'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-dashed border-neutral-300">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-black text-[#FFDE00] font-pixel text-xs md:text-sm px-3 py-1.5 border-2 border-black shadow-[3px_3px_0_#FF3385]">🕒 ${q.time}</span>
+                            <span class="bg-[#00E5FF] text-black font-pixel text-[10px] px-2.5 py-1.5 border-2 border-black shadow-[2px_2px_0_#000]">⏳ ${q.duration}</span>
+                            ${q.highlight ? '<span class="bg-[#FF3385] text-white text-xs font-black px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000]">★ 重點行程</span>' : ''}
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <span class="bg-[#FFDE00] text-black text-xs font-black px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000]">🏷️ ${q.cost}</span>
+                            <span class="font-pixel text-[10px] px-2.5 py-1 border-2 border-black shadow-[2px_2px_0_#000] ${isCleared ? 'bg-[#00E676] text-black' : 'bg-neutral-100 text-neutral-500'}">${isCleared ? '✓ DONE!' : 'STAMP'}</span>
+                          </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                          <div class="w-11 h-11 shrink-0 bg-[#FFF9DB] border-3 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-2xl">${q.icon}</div>
+                          <div class="flex-1">
+                            <h3 class="text-base md:text-lg font-black text-black ${isCleared ? 'line-through opacity-70' : ''}">${q.title}</h3>
+                            <p class="text-xs md:text-sm text-neutral-700 font-medium mt-1 leading-relaxed">${q.desc}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderShop() {
+      const incCharter = document.getElementById('chk-charter').checked;
+      const incOpt = document.getElementById('chk-opt').checked;
+      const rate = 0.215;
+      let tw = { a: 2450, c8: 1226, c6: 1226, c4: 0 };
+      let jp = { a: 0, c8: 0, c6: 0, c4: 0 };
+      let rows = '';
+
+      shopItems.forEach(item => {
+        if (item.type === 'charter' && !incCharter) return;
+        if (item.type === 'opt' && !incOpt) return;
+        if (item.type !== 'tw') { jp.a += item.a; jp.c8 += item.c8; jp.c6 += item.c6; jp.c4 += item.c4; }
+        rows += `
+          <tr class="hover:bg-[#FFF9DB]">
+            <td class="p-3 border-r-2 border-black"><span class="inline-block bg-black text-white font-pixel text-[8px] px-1.5 py-0.5 mb-1">${item.cat}</span><div class="font-black text-black">${item.name}</div></td>
+            <td class="p-3 text-right font-black border-r-2 border-black">${item.curr}${item.a.toLocaleString()}</td>
+            <td class="p-3 text-right font-bold border-r-2 border-black">${item.curr}${item.c8.toLocaleString()}</td>
+            <td class="p-3 text-right font-bold border-r-2 border-black">${item.curr}${item.c6.toLocaleString()}</td>
+            <td class="p-3 text-right font-bold border-r-2 border-black">${item.curr}${item.c4.toLocaleString()}</td>
+            <td class="p-3 text-xs font-medium text-neutral-700">${item.note}</td>
+          </tr>
+        `;
+      });
+
+      const ntd = { a: tw.a + Math.round(jp.a * rate), c8: tw.c8 + Math.round(jp.c8 * rate), c6: tw.c6 + Math.round(jp.c6 * rate), c4: tw.c4 + Math.round(jp.c4 * rate) };
+      rows += `
+        <tr class="bg-[#00E5FF] font-black text-black border-t-4 border-black">
+          <td class="p-3 border-r-2 border-black">🇯🇵 日本日圓個人合計 (¥)</td>
+          <td class="p-3 text-right border-r-2 border-black">¥${jp.a.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">¥${jp.c8.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">¥${jp.c6.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">¥${jp.c4.toLocaleString()}</td>
+          <td class="p-3 text-xs">全團日幣總計：¥${(jp.a*6 + jp.c8 + jp.c6 + jp.c4).toLocaleString()}</td>
+        </tr>
+        <tr class="bg-[#FF3385] font-black text-white text-sm md:text-base border-t-4 border-black">
+          <td class="p-3 border-r-2 border-black">🇹🇼 個人總費用 (台灣+日本折合NT$)</td>
+          <td class="p-3 text-right border-r-2 border-black">NT$ ${ntd.a.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">NT$ ${ntd.c8.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">NT$ ${ntd.c6.toLocaleString()}</td>
+          <td class="p-3 text-right border-r-2 border-black">NT$ ${ntd.c4.toLocaleString()}</td>
+          <td class="p-3 text-xs text-[#FFDE00]">全團 9 人合計：NT$ ${(ntd.a*6 + ntd.c8 + ntd.c6 + ntd.c4).toLocaleString()} (未含停車)</td>
+        </tr>
+      `;
+      document.getElementById('shop-table-body').innerHTML = rows;
+
+      const jiahong = ntd.a * 2 + ntd.c4 + 560;
+      const zonghan = ntd.a * 2 + ntd.c8 + ntd.c6 + 560;
+      const xiaolin = ntd.a * 2;
+      document.getElementById('guild-cards').innerHTML = `
+        <div class="bg-[#00E5FF] border-4 border-black p-4 shadow-[6px_6px_0_#000]">
+          <div class="bg-black text-white font-pixel text-[9px] inline-block px-2 py-1 mb-2">FAMILY 01</div>
+          <div class="font-black text-base">👨‍👩‍👧 嘉宏家 (2大 + 4歲幼童)</div>
+          <div class="text-3xl font-black text-black mt-1">NT$ ${jiahong.toLocaleString()}</div>
+          <div class="text-xs font-bold text-black/80 mt-2 bg-white/80 p-1.5 border-2 border-black">含高鐵停車7天($560)｜日幣：¥${(jp.a*2 + jp.c4).toLocaleString()}</div>
+        </div>
+        <div class="bg-[#FFDE00] border-4 border-black p-4 shadow-[6px_6px_0_#000]">
+          <div class="bg-black text-white font-pixel text-[9px] inline-block px-2 py-1 mb-2">FAMILY 02</div>
+          <div class="font-black text-base">👨‍👩‍👧‍👦 宗漢家 (2大 + 8歲&6歲)</div>
+          <div class="text-3xl font-black text-black mt-1">NT$ ${zonghan.toLocaleString()}</div>
+          <div class="text-xs font-bold text-black/80 mt-2 bg-white/80 p-1.5 border-2 border-black">含高鐵停車7天($560)｜日幣：¥${(jp.a*2 + jp.c8 + jp.c6).toLocaleString()}</div>
+        </div>
+        <div class="bg-[#00E676] border-4 border-black p-4 shadow-[6px_6px_0_#000]">
+          <div class="bg-black text-white font-pixel text-[9px] inline-block px-2 py-1 mb-2">FAMILY 03</div>
+          <div class="font-black text-base">👫 曉琳家 (2位大人)</div>
+          <div class="text-3xl font-black text-black mt-1">NT$ ${xiaolin.toLocaleString()}</div>
+          <div class="text-xs font-bold text-black/80 mt-2 bg-white/80 p-1.5 border-2 border-black">高鐵共乘｜日幣：¥${(jp.a*2).toLocaleString()}</div>
+        </div>
+      `;
+    }
+
+    function switchStage(tabId) {
+      document.querySelectorAll('#stage-tabs .memphis-btn').forEach(btn => btn.classList.remove('active-tab'));
+      document.getElementById('tab-' + tabId).classList.add('active-tab');
+
+      const sysInfo = document.getElementById('system-info-section');
+      const stContainer = document.getElementById('stages-container');
+      const trSection = document.getElementById('transit-section');
+      const fdSection = document.getElementById('food-section');
+      const shSection = document.getElementById('shop-section');
+
+      if (tabId === 'all') {
+        sysInfo.style.display = 'block';
+        stContainer.style.display = 'block';
+        trSection.style.display = 'block';
+        fdSection.style.display = 'block';
+        shSection.style.display = 'block';
+        renderStages('all');
+      } else if (tabId === 'transit') {
+        sysInfo.style.display = 'none';
+        stContainer.style.display = 'none';
+        trSection.style.display = 'block';
+        fdSection.style.display = 'none';
+        shSection.style.display = 'none';
+      } else if (tabId === 'food') {
+        sysInfo.style.display = 'none';
+        stContainer.style.display = 'none';
+        trSection.style.display = 'none';
+        fdSection.style.display = 'block';
+        shSection.style.display = 'none';
+      } else if (tabId === 'shop') {
+        sysInfo.style.display = 'none';
+        stContainer.style.display = 'none';
+        trSection.style.display = 'none';
+        fdSection.style.display = 'none';
+        shSection.style.display = 'block';
+      } else {
+        sysInfo.style.display = 'block';
+        stContainer.style.display = 'block';
+        trSection.style.display = (tabId === 'd3' || tabId === 'd4' || tabId === 'd5') ? 'block' : 'none';
+        fdSection.style.display = 'none';
+        shSection.style.display = 'none';
+        renderStages(tabId);
+        if (tabId === 'd3' || tabId === 'd4' || tabId === 'd5') selectTransitDay(tabId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 初始化
+    renderStages('all');
+    renderTransit();
+    renderFoods();
+    renderShop();
+    updateProgressBlocks();
+  </script>
+</body>
+</html>
